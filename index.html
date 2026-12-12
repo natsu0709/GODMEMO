@@ -357,9 +357,9 @@ mark{background:#FFE45C;color:#141414;border-radius:3px;padding:0 1px}
 .fpal{width:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:4px}
 .fpal button{width:34px;height:34px;border-radius:50%;border:2px solid var(--t-line);touch-action:manipulation}
 .fpal-lbl{font-size:12px;color:var(--t-sub)}
-.m-body-ed{position:relative;min-height:55vh;padding-bottom:30vh;outline:none;font-size:17px;line-height:1.85;color:var(--t-fg);word-break:break-word;white-space:pre-wrap;-webkit-user-select:text;user-select:text;caret-color:var(--t-acc)}
+.m-body-ed{position:relative;text-align:left;min-height:55vh;padding-bottom:30vh;outline:none;font-size:17px;line-height:1.85;color:var(--t-fg);word-break:break-word;white-space:pre-wrap;-webkit-user-select:text;user-select:text;caret-color:var(--t-acc)}
 .m-body-ed .ln{min-height:1.85em}
-.m-body-ed.empty::before{content:attr(data-ph);position:absolute;left:0;top:0;color:var(--t-sub);opacity:.75;white-space:pre-wrap;pointer-events:none}
+.m-body-ed.empty::before{content:attr(data-ph);position:absolute;left:0;right:0;top:0;text-align:left;color:var(--t-sub);opacity:.75;white-space:pre-wrap;pointer-events:none}
 .m-body-ed .tok{display:flex;align-items:center;gap:10px;margin:6px 0;padding:6px 10px 6px 6px;border:2px dashed var(--t-line);border-radius:12px;-webkit-user-select:none;user-select:none;font-size:14px;line-height:1.4;color:var(--t-sub);white-space:normal}
 .m-body-ed .tok .cell{width:52px;flex:none;border-radius:8px;cursor:default}
 .m-body-ed .tk-ico{width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:8px;background:color-mix(in srgb,var(--t-fg) 8%,transparent)}

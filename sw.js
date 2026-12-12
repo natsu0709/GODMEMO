@@ -1,6 +1,6 @@
 // 神MEMO service worker: lets the app open offline.
 // When you change index.html, bump VERSION so phones pick up the new version.
-const VERSION = 'kamimemo-v9';
+const VERSION = 'kamimemo-v10';
 const SHELL = ['./', './index.html', './manifest.json?v=2',
   './icon-192.png?v=2', './icon-512.png?v=2', './icon-maskable-512.png?v=2', './icon-180.png?v=2', './icon-32.png?v=2'];
 
