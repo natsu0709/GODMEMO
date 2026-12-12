@@ -268,6 +268,113 @@ mark{background:#FFE45C;color:#141414;border-radius:3px;padding:0 1px}
 
 .toast{position:fixed;left:50%;bottom:max(100px,calc(env(safe-area-inset-bottom,0px) + 96px));transform:translateX(-50%);background:var(--base-fg);color:var(--base);padding:10px 18px;border-radius:999px;font-size:14px;z-index:60;max-width:calc(100% - 32px);text-align:center}
 
+/* ---------- attachments ---------- */
+.attbar{display:flex;gap:8px;flex-wrap:wrap}
+.attbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:2px solid var(--t-line);color:var(--t-fg);font-size:14px;font-weight:700}
+.attbtn svg{width:18px;height:18px;color:var(--t-acc)}
+.mgrid{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mgrid.n1{grid-template-columns:minmax(0,1fr)}
+.mgrid.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cell{position:relative;aspect-ratio:1;max-width:100%;overflow:hidden;border-radius:12px;background:color-mix(in srgb,var(--t-fg) 10%,transparent);cursor:pointer;display:block}
+.mgrid.n1 .cell{aspect-ratio:4/3}
+.cell img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .2s,transform .15s,border-radius .15s}
+.cell.loaded img{opacity:1}
+.cell .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--t-sub)}
+.cell .ph svg{width:30px;height:30px}
+.cell .dur{position:absolute;left:6px;bottom:6px;display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.cell .dur svg{width:9px;height:9px}
+.cell .rm{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:18px;line-height:1;display:grid;place-items:center}
+.flist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.flist li{display:flex;align-items:center;gap:6px;border:2px solid var(--t-line);border-radius:12px;padding:6px}
+.fopen{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;color:var(--t-fg);padding:4px}
+.fext{flex:none;width:44px;height:44px;border-radius:10px;background:var(--t-acc);color:var(--t-bg);display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.04em}
+.fname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.fname small{display:block;color:var(--t-sub);font-size:12px;font-variant-numeric:tabular-nums}
+.rm2{width:38px;height:38px;border-radius:50%;color:var(--t-sub);font-size:22px;flex:none}
+.ratts{display:inline-flex;gap:10px;align-items:center}
+.ratt{display:inline-flex;align-items:center;gap:3px;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.ratt svg{width:14px;height:14px}
+.page .ratt{color:var(--t-sub)}
+
+/* list kind label + album card */
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;padding-top:40px}
+.kind{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 10px;border-radius:999px;border:1.5px solid var(--t-fg);background:var(--t-bg);color:var(--t-fg);z-index:1;font-family:var(--font)}
+.kind.k-album{background:var(--t-acc);color:var(--t-bg);border-color:var(--t-acc)}
+.card.th-sturdy .kind{top:20px}
+.card .cthumbs{grid-column:1/-1;display:flex;gap:6px;margin-top:14px;min-width:0;overflow:hidden}
+.cthumbs .cell{width:54px;flex:none;border-radius:10px}
+.cthumbs .more-n{display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--t-sub);font-variant-numeric:tabular-nums}
+
+/* album page */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip-btn{padding:6px 14px;border-radius:999px;border:2px solid var(--t-line);font-size:13px;font-weight:700;color:var(--t-fg);font-variant-numeric:tabular-nums}
+.chip-btn[aria-pressed="true"]{background:var(--t-acc);border-color:var(--t-acc);color:var(--t-bg)}
+.amonth{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 8px;font-weight:700;font-size:15px}
+.amonth small{color:var(--t-sub);font-weight:500;font-size:12px;font-variant-numeric:tabular-nums}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;border-radius:14px;overflow:hidden}
+@media (min-width:600px){.agrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.agrid .cell{border-radius:0}
+.cell .ck{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.28);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700}
+.cell.sel .ck{background:var(--t-acc);border-color:var(--t-acc);color:var(--t-bg)}
+.cell.sel img{transform:scale(.86);border-radius:8px}
+.selbar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--t-bg);border-top:2px solid var(--t-line);padding:12px max(16px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--t-fg);font-weight:700}
+.selbar .del-btn{background:var(--danger);color:#fff;padding:10px 18px;border-radius:12px;font-weight:700}
+.selbar .del-btn:disabled{opacity:.4}
+.album-empty{display:flex;flex-direction:column;align-items:center;gap:14px;padding:48px 16px;color:var(--t-sub);text-align:center}
+
+/* list edit: type */
+.type-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.type-seg button{padding:14px 12px;border-radius:14px;border:2px solid var(--t-line);text-align:left;color:var(--t-fg);font-weight:700;font-size:16px;display:flex;flex-direction:column;gap:2px}
+.type-seg button small{font-weight:400;font-size:12px;color:var(--t-sub)}
+.type-seg button[aria-pressed="true"]{border-color:var(--t-acc);box-shadow:inset 0 0 0 1px var(--t-acc)}
+
+/* viewer */
+.viewer{position:fixed;inset:0;z-index:80;background:#000;color:#fff;display:flex;flex-direction:column}
+.v-top{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 8px) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))}
+.v-top button{color:#fff;padding:8px 12px;border-radius:10px;font-weight:700;font-size:15px}
+.v-top .vx{font-size:28px;line-height:1;padding:2px 12px}
+.v-top .spacer{flex:1}
+.v-count{font-variant-numeric:tabular-nums;font-size:14px;opacity:.85}
+.v-stage{position:relative;flex:1;min-height:0;display:grid;place-items:center;touch-action:pan-y;padding:0 4px;overflow:hidden}
+.v-stage img,.v-stage video{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.v-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:28px;display:grid;place-items:center;z-index:2}
+.v-nav.prev{left:max(10px,env(safe-area-inset-left,0px))}
+.v-nav.next{right:max(10px,env(safe-area-inset-right,0px))}
+@media (hover:none){.v-nav{display:none}}
+.v-info{padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 12px);font-size:12px;opacity:.75;text-align:center;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-confirm{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);background:#1E1E1E;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;max-width:420px;margin:0 auto;z-index:3}
+.v-confirm .row-end button{padding:10px 16px;border-radius:12px;font-weight:700}
+.v-err{opacity:.8;text-align:center;padding:24px}
+.spin{width:36px;height:36px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ---------- text format toolbar ---------- */
+.fmtbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:4;display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;background:var(--t-bg);border-bottom:2px solid var(--t-line)}
+.fbtn{height:38px;min-width:40px;padding:0 10px;border-radius:10px;border:2px solid var(--t-line);background:var(--t-bg);color:var(--t-fg);font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:5px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.fbtn.on{border-color:var(--t-acc);box-shadow:inset 0 0 0 1px var(--t-acc)}
+.fsw{width:14px;height:14px;border-radius:50%;background:conic-gradient(#E5383B,#E8B400,#2E9E4F,#12A7C9,#1F6FEB,#8E4FD6,#E5383B)}
+.fsw.u{width:16px;height:5px;border-radius:2px;background:linear-gradient(90deg,#E5383B,#E8B400,#2E9E4F,#1F6FEB,#8E4FD6)}
+.fpal{width:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:4px}
+.fpal button{width:34px;height:34px;border-radius:50%;border:2px solid var(--t-line);touch-action:manipulation}
+.fpal-lbl{font-size:12px;color:var(--t-sub)}
+.m-body-in{padding-bottom:30vh}
+
+/* ---------- export (image / PDF) ---------- */
+.x-stage{flex:1;min-height:0;overflow:auto;padding:8px 16px 16px;display:flex;justify-content:center;align-items:flex-start}
+.x-stage img{width:100%;max-width:520px;height:auto;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.x-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 14px)}
+.x-actions button{padding:12px 18px;border-radius:12px;font-weight:700;font-size:15px;background:#FFFFFF;color:#111111}
+.x-actions button.sec{background:#2A2A2A;color:#FFFFFF}
+.x-title{font-size:15px;font-weight:700}
+
+/* ---------- inline attachments ---------- */
+.inl{margin:10px 0}
+.inl .cell{width:100%;max-width:560px;max-height:75vh;border-radius:14px}
+.inl-file{margin:8px 0}
+.cell .pin{position:absolute;left:6px;top:6px;padding:2px 8px;border-radius:999px;background:var(--t-acc);color:var(--t-bg);font-size:11px;font-weight:700;pointer-events:none}
+.place-hint{font-size:12px;color:var(--t-sub);margin:0;line-height:1.6}
+.flist .pin2{flex:none;padding:2px 8px;border-radius:999px;background:var(--t-acc);color:var(--t-bg);font-size:11px;font-weight:700}
+
 @media (prefers-reduced-motion:reduce){.search,.seg,.sheet,.sheet-bd{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -344,6 +451,7 @@ mark{background:#FFE45C;color:#141414;border-radius:3px;padding:0 1px}
   <div class="pbar"><div class="wrap gutter">
     <button class="pbtn" type="button" data-back>‹ 戻る</button>
     <span class="ttl"></span>
+    <button id="lSelect" class="pbtn acc" type="button" hidden>選択</button>
     <button id="lMore" class="more" type="button" aria-label="メニュー"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg></button>
   </div></div>
   <div class="pbody wrap gutter">
@@ -354,6 +462,7 @@ mark{background:#FFE45C;color:#141414;border-radius:3px;padding:0 1px}
   <button id="listFab" class="fab" type="button" aria-label="このリストにメモを追加">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
   </button>
+  <div id="selBar" class="selbar" hidden><span id="selCount">0件選択</span><button id="selDel" class="del-btn" type="button" disabled>削除</button></div>
 </section>
 
 <!-- ================= LIST EDIT PAGE ================= -->
@@ -366,18 +475,43 @@ mark{background:#FFE45C;color:#141414;border-radius:3px;padding:0 1px}
   </div></div>
   <div class="pbody wrap gutter">
     <div class="stack">
-      <span class="lbl">リストの名前</span>
+      <span id="eNameLbl" class="lbl">リストの名前</span>
       <input id="eName" class="t-field" maxlength="40" placeholder="例：大事、欲しいもの">
       <p id="eErr" class="err"></p>
+    </div>
+    <div id="eTypeBox" class="stack">
+      <span class="lbl">種類</span>
+      <div class="type-seg" role="group" aria-label="リストの種類">
+        <button type="button" data-type="memo" aria-pressed="true">メモのリスト<small>メモをまとめる</small></button>
+        <button type="button" data-type="album" aria-pressed="false">アルバムにする<small>画像・動画をまとめる</small></button>
+      </div>
     </div>
     <div class="stack">
       <span class="lbl">テーマ</span>
       <div id="eThemes" class="theme-row"></div>
     </div>
-    <div class="stack">
+    <div id="ePickBox" class="stack">
       <div class="sec-h"><span class="lbl">入れるメモ（選ばなくてもOK）</span><span id="ePicked" class="lbl"></span></div>
       <ul id="ePick" class="pick"></ul>
     </div>
+    <div id="eAlbumBox" class="stack" hidden>
+      <div class="sec-h"><span class="lbl">入れる画像・動画（あとからでも追加できます）</span><span id="eMediaCount" class="lbl"></span></div>
+      <div class="attbar"><button id="eAddMedia" type="button" class="attbtn">画像・動画を選ぶ</button></div>
+      <div id="eMedia" class="mgrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HELP ================= -->
+<section id="helpPage" class="page thbg th-simple" hidden>
+  <div class="pbar"><div class="wrap gutter">
+    <button class="pbtn" type="button" data-back>‹ 戻る</button>
+    <span class="ttl">使い方</span>
+    <span style="width:64px"></span>
+  </div></div>
+  <div class="pbody wrap gutter">
+    <h2 class="m-title">神MEMOの使い方</h2>
+    <div id="helpBody" class="view"></div>
   </div>
 </section>
 
@@ -389,6 +523,11 @@ mark{background:#FFE45C;color:#141414;border-radius:3px;padding:0 1px}
     <span style="width:64px"></span>
   </div></div>
   <div class="wrap gutter">
+    <section class="set-sec">
+      <h2>使い方</h2>
+      <p class="note">メモの書き方や、文字を太字・下線・色付きにするコマンドの一覧です。</p>
+      <div class="row-start"><button id="helpBtn" class="btn" type="button">使い方を見る</button></div>
+    </section>
     <section class="set-sec">
       <h2>アプリの色</h2>
       <div class="preview" aria-hidden="true">
@@ -441,8 +580,12 @@ mark{background:#FFE45C;color:#141414;border-radius:3px;padding:0 1px}
       <div class="row-start"><button id="lockNow" class="btn" type="button">今すぐロック</button></div>
     </section>
     <section class="set-sec">
+      <h2>保存容量</h2>
+      <p id="storageInfo" class="note">確認中…</p>
+    </section>
+    <section class="set-sec">
       <h2>バックアップ</h2>
-      <p class="note">暗号化したままのファイルとして保存します。読み込むと今のメモとリストは置き換わり、そのファイルを作ったときのPINで開くようになります。</p>
+      <p class="note">暗号化したままのファイルとして保存します（添付した画像・動画・資料も含みます）。読み込むと今のメモとリストは置き換わり、そのファイルを作ったときのPINで開くようになります。</p>
       <div class="row-start">
         <button id="exportBtn" class="btn" type="button">書き出す</button>
         <label class="btn" for="importFile" style="cursor:pointer">読み込む</label>
@@ -460,6 +603,38 @@ mark{background:#FFE45C;color:#141414;border-radius:3px;padding:0 1px}
 
 <div id="sheetWrap" class="sheet-wrap" hidden><div class="sheet-bd" data-act="close"></div><div id="sheet" class="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
+<div id="exportView" class="viewer" hidden role="dialog" aria-modal="true" aria-label="画像・PDFにして保存">
+  <div class="v-top">
+    <button id="xClose" class="vx" type="button" aria-label="閉じる">×</button>
+    <span class="x-title">画像・PDFにして保存</span>
+    <span class="spacer"></span>
+  </div>
+  <div id="xStage" class="x-stage"></div>
+  <div class="x-actions">
+    <button id="xShare" type="button">共有</button>
+    <button id="xSaveImg" type="button" class="sec">画像で保存</button>
+    <button id="xSavePdf" type="button" class="sec">PDFで保存</button>
+  </div>
+</div>
+<input id="pickMedia" type="file" accept="image/*,video/*" multiple hidden>
+<input id="pickFile" type="file" multiple hidden>
+<div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-label="画像・動画">
+  <div class="v-top">
+    <button id="vClose" class="vx" type="button" aria-label="閉じる">×</button>
+    <span id="vCount" class="v-count"></span>
+    <span class="spacer"></span>
+    <button id="vSave" type="button">保存</button>
+    <button id="vDel" type="button">削除</button>
+  </div>
+  <div id="vStage" class="v-stage"></div>
+  <button id="vPrev" class="v-nav prev" type="button" aria-label="前へ">‹</button>
+  <button id="vNext" class="v-nav next" type="button" aria-label="次へ">›</button>
+  <div id="vInfo" class="v-info"></div>
+  <div id="vConfirm" class="v-confirm" hidden>
+    <span>この画像・動画を削除しますか？元に戻せません。</span>
+    <div class="row-end"><button id="vNo" type="button" style="background:#333;color:#fff">やめる</button><button id="vYes" type="button" style="background:#D23A3A;color:#fff">削除する</button></div>
+  </div>
+</div>
 <div id="pinOverlay" class="pin-overlay" hidden>
   <div class="ov-bar gutter"><button id="pinCancel" class="btn" type="button">キャンセル</button></div>
   <div class="ov-main gutter"><div id="ovPad" style="width:100%"></div></div>
@@ -508,7 +683,7 @@ let meta = null, dataKey = null, dekBytes = null;
 let db = {memos:[], lists:[]};
 let tab = 'memo', query = '';
 let stack = [{page:'home'}];
-let memoMode = 'view', sheetCtx = null, editDraft = null;
+let memoMode = 'view', sheetCtx = null, editDraft = null, albumSel = null, albumFilter = 'all';
 let saveTimer = null, savePromise = Promise.resolve(), idleTimer = null, toastTimer = null;
 let memoryStore = null, canStore = true, pendingImport = null, bioSupported = false;
 
@@ -779,7 +954,7 @@ $('legacyForm').addEventListener('submit', async e => {
 });
 $('forgotBtn').onclick = () => $('resetBox').hidden = false;
 $('resetNo').onclick = () => $('resetBox').hidden = true;
-$('resetYes').onclick = () => { clearStore(); showLock(); };
+$('resetYes').onclick = async () => { clearStore(); sessClear(); await idbClearAll(); showLock(); };
 
 /* change PIN (settings) */
 function openPinChange(){
@@ -800,8 +975,39 @@ function closePinChange(){ $('pinOverlay').hidden = true; $('ovPad').innerHTML =
 $('pinCancel').onclick = closePinChange;
 function renderPinInfo(){ $('pinInfo').textContent = `今は${meta.pinLen || 4}桁のPINです。4桁か6桁に変更できます。`; }
 
+/* stay unlocked across a reload: the key lives in sessionStorage (cleared when the tab/app closes,
+   on lock, and treated as expired after the auto-lock time without activity) */
+const SESSION = 'kamimemo.session';
+let sessTouched = 0;
+function sessWrite(extra){
+  if (!dekBytes) return;
+  try {
+    const old = JSON.parse(sessionStorage.getItem(SESSION) || '{}');
+    sessionStorage.setItem(SESSION, JSON.stringify({...old, k:toB64(dekBytes), t:Date.now(), ...extra}));
+  } catch {}
+}
+function sessClear(){ try { sessionStorage.removeItem(SESSION); } catch {} }
+function sessRoute(){
+  const r = stack[stack.length-1] || {page:'home'};
+  sessWrite({route: (r.page === 'memo' || r.page === 'list' || r.page === 'settings') ? {page:r.page, id:r.id} : {page:'home'}, tab});
+}
+async function tryResume(){
+  let s; try { s = JSON.parse(sessionStorage.getItem(SESSION) || 'null'); } catch { s = null; }
+  meta = readStore();
+  if (!s || !s.k || !meta || !meta.pinLen || !meta.data) return false;
+  const min = meta.settings?.autoLock ?? 5;
+  if (min > 0 && Date.now() - s.t > min*60000){ sessClear(); return false; }
+  try { await useDek(fromB64(s.k)); await decryptAll(); }
+  catch { dataKey = null; dekBytes = null; sessClear(); return false; }
+  applyColors(colors());
+  if (s.tab === 'list' || s.tab === 'memo') tab = s.tab;
+  openApp(s.route);
+  return true;
+}
+
 async function lockNow(){
   await flushSave();
+  sessClear(); closeViewer(true); closeExport(true); dropURLs(); albumSel = null; editDraft = null; fmtPal = null; lastSel = null;
   dataKey = null; dekBytes = null; db = {memos:[], lists:[]}; query = ''; $('q').value = ''; closeSearch();
   stack = [{page:'home'}]; clearTimeout(idleTimer);
   showLock();
@@ -810,6 +1016,7 @@ $('lockNow').onclick = lockNow;
 function bumpIdle(){
   if (!dataKey) return; clearTimeout(idleTimer);
   const min = meta?.settings?.autoLock ?? 5; if (min > 0) idleTimer = setTimeout(lockNow, min*60000);
+  if (Date.now() - sessTouched > 10000){ sessTouched = Date.now(); sessWrite(); }
 }
 ['pointerdown','keydown'].forEach(ev => document.addEventListener(ev, bumpIdle, {passive:true}));
 document.addEventListener('visibilitychange', () => { if (document.hidden && dataKey) flushSave(); });
@@ -821,14 +1028,14 @@ function sampleData(){
   const now = Date.now();
   const m = [
     {id:uid(), title:'神MEMOの使い方', theme:'simple', updated:now,
-     body:'読み終わったら、右上の「…」から消してOKです。\n\n[x] PINを設定する\n[ ] 設定から顔・指紋認証を登録する\n[ ] 設定でアプリの色を変える\n[ ] 「…」からテーマやリストを変える\n\n- メモ一覧の＋で新しいメモ\n- リスト一覧の＋で新しいリスト\n- 行の頭に「- 」で箇条書き\n- 「[ ] 」でチェックリスト（タップで切り替え）\n- URLはタップするとそのページが開きます\n\n文字数の制限はありません。'}
+     body:USAGE}
   ];
   return {memos:m, lists:[]};
 }
 const getMemo = id => db.memos.find(m => m.id === id);
 const getList = id => db.lists.find(l => l.id === id);
-const memoTitle = m => m.title.trim() || m.body.split('\n').find(l => l.trim())?.trim() || '無題のメモ';
-const listsOf = id => db.lists.filter(l => l.memoIds.includes(id));
+const memoTitle = m => m.title.trim() || stripFmt(stripTokens(m.body)).split('\n').find(l => l.trim())?.trim() || (m.atts || []).find(a => a.kind === 'file')?.name || '無題のメモ';
+const listsOf = id => db.lists.filter(l => !isAlbum(l) && l.memoIds.includes(id));
 const byUpdated = (a,b) => b.updated - a.updated;
 function fmtDate(t){
   const d = new Date(t), n = new Date(), p = x => String(x).padStart(2,'0'), hm = `${p(d.getHours())}:${p(d.getMinutes())}`;
@@ -840,8 +1047,784 @@ const hl = s => query ? s.replace(new RegExp(reEsc(esc(query)),'gi'), m => `<mar
 function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 2000); }
 function setSavedLabel(done){ const el = $('mSaved'); if (el && !$('memoPage').hidden) el.textContent = done ? '保存済み' : '保存中…'; }
 
+/* ===== attachments: encrypted files in IndexedDB ===== */
+const SV = {
+  img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>',
+  vid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg>',
+  clip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5 12.5 20a5 5 0 0 1-7-7L14 4.5a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7"/></svg>',
+  play:'<svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l7 4-7 4z"/></svg>'
+};
+const MAX_FILE = 500 * 1024 * 1024;
+let idbP = null;
+function idb(){
+  return idbP || (idbP = new Promise((res, rej) => {
+    const r = indexedDB.open('kamimemo-files', 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore('files'); r.result.createObjectStore('thumbs'); };
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => { idbP = null; rej(r.error); };
+  }));
+}
+function idbReq(store, mode, fn){
+  return idb().then(d => new Promise((res, rej) => {
+    const t = d.transaction(store, mode), r = fn(t.objectStore(store));
+    t.oncomplete = () => res(r ? r.result : undefined);
+    t.onerror = t.onabort = () => rej(t.error);
+  }));
+}
+const idbPut = (st, k, v) => idbReq(st, 'readwrite', s => s.put(v, k));
+const idbGet = (st, k) => idbReq(st, 'readonly', s => s.get(k));
+const idbDel = (st, k) => idbReq(st, 'readwrite', s => s.delete(k));
+const idbKeys = st => idbReq(st, 'readonly', s => s.getAllKeys());
+async function idbClearAll(){ try { await idbReq('files','readwrite', s => s.clear()); await idbReq('thumbs','readwrite', s => s.clear()); } catch {} }
+async function encBuf(buf){ const iv = rand(12); return {iv, ct: await crypto.subtle.encrypt({name:'AES-GCM', iv}, dataKey, buf)}; }
+const decBuf = box => crypto.subtle.decrypt({name:'AES-GCM', iv:box.iv}, dataKey, box.ct);
+
+const kindOf = f => /^image\//.test(f.type) ? 'image' : /^video\//.test(f.type) ? 'video'
+  : /\.(heic|heif|jpe?g|png|gif|webp|avif)$/i.test(f.name) ? 'image' : /\.(mp4|mov|m4v|webm|3gp)$/i.test(f.name) ? 'video' : 'file';
+const fmtSize = n => n < 1024 ? n + 'B' : n < 1048576 ? (n/1024).toFixed(0) + 'KB' : n < 1073741824 ? (n/1048576).toFixed(1) + 'MB' : (n/1073741824).toFixed(2) + 'GB';
+const fmtDur = s => { s = Math.round(s || 0); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; };
+const extOf = n => { const m = /\.([a-z0-9]{1,5})$/i.exec(n || ''); return m ? m[1].toUpperCase() : 'FILE'; };
+
+function progress(msg){
+  const t = $('toast'); clearTimeout(toastTimer);
+  if (msg){ t.textContent = msg; t.hidden = false; } else t.hidden = true;
+}
+let persistAsked = false;
+function requestPersist(){ if (persistAsked) return; persistAsked = true; try { navigator.storage?.persist?.(); } catch {} }
+
+async function makeThumb(file, kind){
+  const url = URL.createObjectURL(file);
+  try {
+    let src, w, h, dur = 0;
+    if (kind === 'image'){
+      src = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+      w = src.naturalWidth; h = src.naturalHeight;
+    } else {
+      src = await new Promise((res, rej) => {
+        const v = document.createElement('video'); let done = false;
+        v.muted = true; v.playsInline = true; v.preload = 'auto';
+        v.onloadeddata = () => { dur = v.duration || 0; try { v.currentTime = Math.min(0.5, (v.duration || 1) / 3); } catch { done = true; res(v); } };
+        v.onseeked = () => { if (!done){ done = true; res(v); } };
+        v.onerror = () => rej(new Error('video'));
+        setTimeout(() => done || rej(new Error('timeout')), 12000);
+        v.src = url;
+      });
+      w = src.videoWidth; h = src.videoHeight;
+    }
+    if (!w || !h) return {blob:null, w:0, h:0, dur};
+    const S = 480, r = Math.min(1, S / Math.max(w, h)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w*r)); c.height = Math.max(1, Math.round(h*r));
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+    const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.8));
+    return {blob, w, h, dur};
+  } catch { return {blob:null, w:0, h:0, dur:0}; }
+  finally { URL.revokeObjectURL(url); }
+}
+
+// encrypt + store picked files. returns {added, skipped}
+async function storeFiles(files, {media = true, docs = true} = {}){
+  const list = [...files], added = [], skipped = [];
+  try {
+    for (let i = 0; i < list.length; i++){
+      const f = list[i], kind = kindOf(f);
+      if ((kind === 'file' && !docs) || (kind !== 'file' && !media)){ skipped.push(`${f.name}（ここには入れられない種類）`); continue; }
+      if (f.size > MAX_FILE){ skipped.push(`${f.name}（500MBより大きい）`); continue; }
+      progress(list.length > 1 ? `暗号化して保存中… ${i+1} / ${list.length}` : '暗号化して保存中…');
+      const id = uid();
+      const th = kind === 'file' ? {blob:null} : await makeThumb(f, kind);
+      await idbPut('files', id, await encBuf(await f.arrayBuffer()));
+      if (th.blob) await idbPut('thumbs', id, await encBuf(await th.blob.arrayBuffer()));
+      added.push({id, kind, name:f.name || '無題', type:f.type || '', size:f.size, w:th.w || 0, h:th.h || 0, dur:th.dur || 0,
+                  thumb:!!th.blob, date:f.lastModified || Date.now(), created:Date.now()});
+    }
+  } catch (e){
+    progress(null);
+    toast(e && e.name === 'QuotaExceededError' ? '保存できる容量が足りません。いらない画像や動画を消してください' : '保存できなかったファイルがあります');
+    return {added, skipped, failed:true};
+  }
+  progress(null); requestPersist();
+  return {added, skipped};
+}
+function reportAdd(r){
+  if (r.failed) return;
+  if (r.skipped.length) toast(`${r.added.length}件追加しました。追加できなかったもの：${r.skipped.join('、')}`);
+  else if (r.added.length) toast(`${r.added.length}件追加しました`);
+}
+
+const thumbURL = new Map(), fullURL = new Map();
+async function getThumbURL(a){
+  if (thumbURL.has(a.id)) return thumbURL.get(a.id);
+  const box = await idbGet('thumbs', a.id); if (!box) return null;
+  const u = URL.createObjectURL(new Blob([await decBuf(box)], {type:'image/jpeg'}));
+  thumbURL.set(a.id, u); return u;
+}
+async function getFullBlob(a){
+  const box = await idbGet('files', a.id); if (!box) throw new Error('missing');
+  return new Blob([await decBuf(box)], {type:a.type || 'application/octet-stream'});
+}
+async function getFullURL(a){
+  if (fullURL.has(a.id)){ const u = fullURL.get(a.id); fullURL.delete(a.id); fullURL.set(a.id, u); return u; }
+  const u = URL.createObjectURL(await getFullBlob(a));
+  fullURL.set(a.id, u);
+  while (fullURL.size > 6){ const [k, v] = fullURL.entries().next().value; URL.revokeObjectURL(v); fullURL.delete(k); }
+  return u;
+}
+function dropURLs(){ for (const u of inlineURL.values()) URL.revokeObjectURL(u); inlineURL.clear(); for (const u of thumbURL.values()) URL.revokeObjectURL(u); for (const u of fullURL.values()) URL.revokeObjectURL(u); thumbURL.clear(); fullURL.clear(); }
+function allAtts(){ const out = []; db.memos.forEach(m => (m.atts || []).forEach(a => out.push(a))); db.lists.forEach(l => (l.media || []).forEach(a => out.push(a))); return out; }
+function findAtt(id){ return allAtts().find(a => a.id === id); }
+async function hydrate(root){
+  const map = new Map(allAtts().map(a => [a.id, a]));
+  const els = [...root.querySelectorAll('img[data-th]')].filter(el => !el.getAttribute('src'));
+  let i = 0;
+  const worker = async () => {
+    while (i < els.length){
+      const el = els[i++], a = map.get(el.dataset.th); if (!a) continue;
+      try { const u = await getThumbURL(a); if (u){ el.src = u; el.closest('.cell')?.classList.add('loaded'); } } catch {}
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
+}
+async function deleteAtts(list){
+  for (const a of list || []){
+    try { await idbDel('files', a.id); await idbDel('thumbs', a.id); } catch {}
+    if (thumbURL.has(a.id)){ URL.revokeObjectURL(thumbURL.get(a.id)); thumbURL.delete(a.id); }
+    if (fullURL.has(a.id)){ URL.revokeObjectURL(fullURL.get(a.id)); fullURL.delete(a.id); }
+    if (inlineURL.has(a.id)){ URL.revokeObjectURL(inlineURL.get(a.id)); inlineURL.delete(a.id); }
+  }
+}
+async function sweepOrphans(){
+  try {
+    const used = new Set(allAtts().map(a => a.id));
+    for (const st of ['files','thumbs']) for (const k of await idbKeys(st)) if (!used.has(k)) await idbDel(st, k);
+  } catch {}
+}
+async function openFile(a){
+  try {
+    progress('開いています…');
+    const u = await getFullURL(a); progress(null);
+    const link = document.createElement('a'); link.href = u; link.download = a.name || 'file';
+    document.body.appendChild(link); link.click(); link.remove();
+  } catch { progress(null); toast('ファイルを開けませんでした'); }
+}
+
+/* markup helpers */
+function cellHTML(a, o = {}){
+  const sel = o.sel ? ' sel' : '';
+  return `<div class="cell${sel}${a.kind === 'video' ? ' vid' : ''}" data-open="${a.id}" role="button" tabindex="0" aria-label="${a.kind === 'video' ? '動画' : '画像'}を開く">`
+    + (a.thumb ? `<img data-th="${a.id}" alt="">` : `<span class="ph">${a.kind === 'video' ? SV.vid : SV.img}</span>`)
+    + (a.kind === 'video' ? `<span class="dur">${SV.play}${fmtDur(a.dur)}</span>` : '')
+    + (o.rm ? `<button type="button" class="rm" data-rm="${a.id}" aria-label="外す">×</button>` : '')
+    + (o.select ? `<span class="ck">${o.sel ? '✓' : ''}</span>` : '')
+    + (o.placed ? '<span class="pin">貼付中</span>' : '')
+    + '</div>';
+}
+function mediaGrid(atts, rm, placed){
+  const media = (atts || []).filter(a => a.kind !== 'file'); if (!media.length) return '';
+  return `<div class="mgrid n${Math.min(media.length, 3)}">${media.map(a => cellHTML(a, {rm, placed:placed && placed.includes(a.id)})).join('')}</div>`;
+}
+function fileList(atts, rm, placed, cls){
+  const fs = (atts || []).filter(a => a.kind === 'file'); if (!fs.length) return '';
+  return `<ul class="flist${cls ? ' ' + cls : ''}">${fs.map(a => `<li><button type="button" class="fopen" data-file="${a.id}"><span class="fext">${esc(extOf(a.name))}</span><span class="fname">${esc(a.name)}<small>${fmtSize(a.size)}</small></span></button>${placed && placed.includes(a.id) ? '<span class="pin2">貼付中</span>' : ''}${rm ? `<button type="button" class="rm2" data-rm="${a.id}" aria-label="外す">×</button>` : ''}</li>`).join('')}</ul>`;
+}
+function attCounts(atts){
+  const c = {image:0, video:0, file:0}; (atts || []).forEach(a => c[a.kind]++);
+  return [c.image && `<span class="ratt">${SV.img}${c.image}</span>`, c.video && `<span class="ratt">${SV.vid}${c.video}</span>`, c.file && `<span class="ratt">${SV.clip}${c.file}</span>`].filter(Boolean).join('');
+}
+
+/* rules */
+const memoAtts = m => m.atts || [];
+/* inline placement: a line "[[画像:id]]" / "[[動画:id]]" / "[[資料:id]]" shows that attachment there */
+const TOKEN_LINE = /^\s*\[\[(画像|動画|資料):([a-z0-9]+)\]\]\s*$/;
+const KIND_WORD = {image:'画像', video:'動画', file:'資料'};
+const tokenOf = a => `[[${KIND_WORD[a.kind]}:${a.id}]]`;
+const stripTokens = t => String(t).split('\n').filter(l => !TOKEN_LINE.test(l)).join('\n');
+function placedIds(m){
+  const have = new Set(memoAtts(m).map(a => a.id)), out = [];
+  m.body.split('\n').forEach(l => { const x = TOKEN_LINE.exec(l); if (x && have.has(x[2]) && !out.includes(x[2])) out.push(x[2]); });
+  return out;
+}
+function removeTokens(body, ids){ const s = new Set(ids); return body.split('\n').filter(l => { const x = TOKEN_LINE.exec(l); return !(x && s.has(x[2])); }).join('\n'); }
+function mediaOrder(m){
+  const p = placedIds(m), media = memoAtts(m).filter(a => a.kind !== 'file');
+  return [...p.map(id => media.find(a => a.id === id)).filter(Boolean), ...media.filter(a => !p.includes(a.id))];
+}
+// put attachments on their own lines just below the line the cursor is on
+function insertTokens(list){
+  const ta = $('mBodyIn'); if (!ta || !list.length) return false;
+  let v = ta.value; let [s] = getSel(ta);
+  const ids = list.map(a => a.id);
+  // moving an already placed item: drop its old line first (and keep the cursor where it was)
+  v.split('\n').reduce((pos, l) => { const x = TOKEN_LINE.exec(l); if (x && ids.includes(x[2]) && pos < s) s -= Math.min(l.length + 1, s - pos); return pos + l.length + 1; }, 0);
+  v = removeTokens(v, ids);
+  s = Math.min(s, v.length);
+  const lineStart = v.lastIndexOf('\n', s - 1) + 1; let e = v.indexOf('\n', s); if (e < 0) e = v.length;
+  const block = list.map(tokenOf).join('\n');
+  let nv, caret;
+  if (!v.slice(lineStart, e).trim()){ nv = v.slice(0, lineStart) + block + v.slice(e); caret = lineStart + block.length; }
+  else { nv = v.slice(0, e) + '\n' + block + v.slice(e); caret = e + 1 + block.length; }
+  if (nv[caret] !== '\n') nv = nv.slice(0, caret) + '\n' + nv.slice(caret);
+  caret += 1;
+  commitTa(ta, nv, caret, caret);
+  return true;
+}
+const inlineURL = new Map();
+async function hydrateFull(root){
+  for (const el of root.querySelectorAll('img[data-full]')){
+    const a = findAtt(el.dataset.full); if (!a) continue;
+    try {
+      let u = inlineURL.get(a.id);
+      if (!u){ u = URL.createObjectURL(await getFullBlob(a)); inlineURL.set(a.id, u); }
+      const im = new Image(); im.onload = () => { el.src = u; el.closest('.cell')?.classList.add('loaded'); }; im.src = u;
+    } catch {}
+  }
+}
+function inlineMedia(a){
+  const ar = a.w && a.h ? `${a.w}/${a.h}` : '4/3';
+  const img = a.kind === 'image' ? `<img ${a.thumb ? `data-th="${a.id}"` : ''} data-full="${a.id}" alt="">`
+            : (a.thumb ? `<img data-th="${a.id}" alt="">` : `<span class="ph">${SV.vid}</span>`);
+  return `<div class="inl"><div class="cell${a.kind === 'video' ? ' vid' : ''}" data-open="${a.id}" role="button" tabindex="0" aria-label="${a.kind === 'video' ? '動画' : '画像'}を開く" style="aspect-ratio:${ar}">${img}${a.kind === 'video' ? `<span class="dur">${SV.play}${fmtDur(a.dur)}</span>` : ''}</div></div>`;
+}
+const hasText = m => !!(m.title.trim() || stripTokens(m.body).trim());
+const hasMedia = m => memoAtts(m).some(a => a.kind !== 'file');
+const hasDocs = m => memoAtts(m).some(a => a.kind === 'file');
+const canKeepMemo = m => hasText(m) || hasDocs(m);
+const isAlbum = l => l && l.type === 'album';
+
+/* pickers */
+let pickTarget = null;
+function pick(kind, target){ pickTarget = target; const inp = kind === 'media' ? $('pickMedia') : $('pickFile'); inp.value = ''; inp.click(); }
+async function onPicked(e){
+  const files = [...e.target.files]; e.target.value = '';
+  const t = pickTarget; pickTarget = null;
+  if (!files.length || !t || !dataKey) return;
+  if (t.kind === 'memo'){
+    const m = getMemo(t.id); if (!m) return;
+    const r = await storeFiles(files);
+    m.atts = [...memoAtts(m), ...r.added]; if (r.added.length){ m.updated = Date.now(); save(); }
+    const here = stack[stack.length-1].id === m.id;
+    if (here && memoMode === 'edit' && r.added.length) insertTokens(r.added);
+    if (here){ const keep = lastSel; renderMemo(); lastSel = keep; }
+    reportAdd(r);
+  } else if (t.kind === 'album'){
+    const l = getList(t.id); if (!l) return;
+    const r = await storeFiles(files, {docs:false});
+    l.media = [...(l.media || []), ...r.added]; if (r.added.length){ l.updated = Date.now(); save(); }
+    render(); reportAdd(r);
+  } else if (t.kind === 'draft' && editDraft){
+    const ok = files.filter(f => kindOf(f) !== 'file'), ng = files.length - ok.length;
+    editDraft.pending.push(...ok); renderAlbumDraft();
+    if (ng) toast(`資料${ng}件はアルバムに入れられないため外しました`);
+  }
+}
+$('pickMedia').addEventListener('change', onPicked);
+$('pickFile').addEventListener('change', onPicked);
+
+/* viewer */
+let vItems = [], vIdx = 0, vCtx = null, ignorePop = false;
+function openViewer(items, idx, ctx){
+  if (!items.length) return;
+  vItems = items; vIdx = Math.max(0, idx); vCtx = ctx;
+  $('viewer').hidden = false; $('vConfirm').hidden = true;
+  try { history.pushState({viewer:1}, ''); } catch {}
+  showViewer();
+}
+async function showViewer(){
+  const a = vItems[vIdx], stage = $('vStage'); if (!a) return closeViewer();
+  $('vCount').textContent = vItems.length > 1 ? `${vIdx+1} / ${vItems.length}` : '';
+  $('vPrev').hidden = vIdx <= 0; $('vNext').hidden = vIdx >= vItems.length - 1;
+  const d = new Date(a.date || a.created);
+  $('vInfo').textContent = `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} · ${fmtSize(a.size)}${a.kind === 'video' ? ' · ' + fmtDur(a.dur) : ''} · ${a.name}`;
+  stage.innerHTML = '<div class="spin"></div>';
+  const want = a.id;
+  try {
+    const u = await getFullURL(a);
+    if (vItems[vIdx]?.id !== want || $('viewer').hidden) return;
+    stage.innerHTML = a.kind === 'video'
+      ? `<video src="${u}" controls playsinline autoplay></video>`
+      : `<img src="${u}" alt="">`;
+    const img = stage.querySelector('img');
+    if (img) img.onerror = () => { stage.innerHTML = '<p class="v-err">このブラウザでは表示できない形式です。「保存」から端末で開けます。</p>'; };
+  } catch { stage.innerHTML = '<p class="v-err">読み込めませんでした。</p>'; }
+}
+function closeViewer(fromPop){
+  if ($('viewer').hidden) return;
+  $('viewer').hidden = true; $('vStage').innerHTML = ''; vItems = []; vCtx = null;
+  if (!fromPop){ ignorePop = true; try { history.back(); } catch { ignorePop = false; } }
+}
+function stepViewer(d){ const n = vIdx + d; if (n < 0 || n >= vItems.length) return; vIdx = n; $('vConfirm').hidden = true; showViewer(); }
+$('vClose').onclick = () => closeViewer();
+$('vPrev').onclick = () => stepViewer(-1);
+$('vNext').onclick = () => stepViewer(1);
+$('vSave').onclick = () => { const a = vItems[vIdx]; if (a) openFile(a); };
+$('vDel').onclick = () => { $('vConfirm').hidden = false; };
+$('vNo').onclick = () => { $('vConfirm').hidden = true; };
+$('vYes').onclick = async () => {
+  const a = vItems[vIdx]; if (!a || !vCtx) return;
+  if (vCtx.kind === 'memo'){ const m = getMemo(vCtx.id); if (m){ m.atts = memoAtts(m).filter(x => x.id !== a.id); m.body = removeTokens(m.body, [a.id]); m.updated = Date.now(); } }
+  else { const l = getList(vCtx.id); if (l){ l.media = (l.media || []).filter(x => x.id !== a.id); l.updated = Date.now(); } }
+  await deleteAtts([a]); save();
+  vItems.splice(vIdx, 1); $('vConfirm').hidden = true;
+  render(); toast('削除しました');
+  if (!vItems.length) return closeViewer();
+  if (vIdx >= vItems.length) vIdx = vItems.length - 1;
+  showViewer();
+};
+(() => {
+  let x0 = null, y0 = 0;
+  const st = $('vStage');
+  st.addEventListener('touchstart', e => { if (e.touches.length === 1){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, {passive:true});
+  st.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) stepViewer(dx < 0 ? 1 : -1);
+    else if (dy > 110 && Math.abs(dy) > Math.abs(dx) * 1.5) closeViewer();
+  }, {passive:true});
+})();
+document.addEventListener('keydown', e => {
+  if ($('viewer').hidden) return;
+  if (e.key === 'Escape') closeViewer();
+  else if (e.key === 'ArrowLeft') stepViewer(-1);
+  else if (e.key === 'ArrowRight') stepViewer(1);
+});
+
+/* backup helpers */
+function b64Big(buf){
+  const b = new Uint8Array(buf), CH = 0x8000 * 3; let out = '';
+  for (let i = 0; i < b.length; i += CH){
+    const part = b.subarray(i, i + CH); let s = '';
+    for (let j = 0; j < part.length; j += 0x8000) s += String.fromCharCode.apply(null, part.subarray(j, j + 0x8000));
+    out += btoa(s);
+  }
+  return out;
+}
+
+/* ===== text formatting (commands) ===== */
+const FMT_COLORS = {赤:'#E5383B', 橙:'#F28C28', 黄:'#E8B400', 緑:'#2E9E4F', 水:'#12A7C9', 青:'#1F6FEB', 紫:'#8E4FD6', 桃:'#EC5A8C', 茶:'#8B5A2B', 灰:'#8A8A8A', 黒:'#141414', 白:'#FFFFFF'};
+const fmtColor = n => FMT_COLORS[n] || (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(n) ? n : null);
+const FMT_ESC = '*_+{}\\';
+// one line -> [{t, b, u, ucol, col, sz, href}]
+function parseInline(text){
+  const segs = [], st = {b:false, u:false, sz:0, stack:[]};
+  let buf = '';
+  const style = () => {
+    let c = null, uc = null;
+    for (let i = st.stack.length - 1; i >= 0; i--){ const x = st.stack[i]; if (x.t === 'c' && !c) c = x.color; if (x.t === 'u' && !uc) uc = x.color; }
+    return {b:st.b, u:st.u || !!uc, ucol:uc, col:c, sz:st.sz};
+  };
+  const flush = () => { if (buf){ segs.push({t:buf, ...style()}); buf = ''; } };
+  String(text).split(URL_RE).forEach((part, i) => {
+    if (i % 2){ flush(); segs.push({t:part, href:part, ...style()}); return; }
+    let j = 0;
+    while (j < part.length){
+      const r = part.slice(j);
+      if (r[0] === '\\' && r.length > 1 && FMT_ESC.includes(r[1])){ buf += r[1]; j += 2; continue; }
+      let mk = r.startsWith('**') ? '**' : r.startsWith('__') ? '__' : r.startsWith('+++') ? '+++' : r.startsWith('++') ? '++' : '';
+      if (mk){
+        const key = mk === '**' ? 'b' : mk === '__' ? 'u' : 'sz', lvl = mk === '+++' ? 2 : 1;
+        const on = key === 'sz' ? st.sz === lvl : st[key];
+        if (on || r.indexOf(mk, mk.length) >= 0){
+          flush();
+          if (key === 'sz') st.sz = on ? 0 : lvl; else st[key] = !on;
+          j += mk.length; continue;
+        }
+      }
+      if (r[0] === '{'){
+        const mm = /^\{(_?)([^:{}\s]{1,12}):/.exec(r), col = mm && fmtColor(mm[2]);
+        if (col && r.indexOf('}', mm[0].length) >= 0){ flush(); st.stack.push({t:mm[1] ? 'u' : 'c', color:col}); j += mm[0].length; continue; }
+      }
+      if (r[0] === '}' && st.stack.length){ flush(); st.stack.pop(); j++; continue; }
+      buf += r[0]; j++;
+    }
+  });
+  flush();
+  return segs;
+}
+function segsHTML(segs){
+  return segs.map(s => {
+    const css = [];
+    if (s.b) css.push('font-weight:700');
+    if (s.sz === 1) css.push('font-size:1.35em;line-height:1.45');
+    if (s.sz === 2) css.push('font-size:1.8em;line-height:1.3');
+    if (s.col) css.push(`color:${s.col}`);
+    if (s.u) css.push(`text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.2em${s.ucol ? ';text-decoration-color:' + s.ucol : ''}`);
+    const st = css.length ? ` style="${css.join(';')}"` : '';
+    return s.href ? `<a href="${esc(s.href)}" target="_blank" rel="noopener noreferrer"${st}>${esc(s.t)}</a>`
+                  : (st ? `<span${st}>${esc(s.t)}</span>` : esc(s.t));
+  }).join('');
+}
+const stripFmt = t => String(t).split('\n').map(l => parseInline(l).map(s => s.t).join('')).join('\n');
+
+/* edit toolbar */
+let lastSel = null, fmtPal = null;
+const FMT_MK = {b:['**','**'], u:['__','__'], big:['++','++'], xl:['+++','+++']};
+document.addEventListener('selectionchange', () => {
+  const ta = $('mBodyIn');
+  if (ta && document.activeElement === ta) lastSel = [ta.selectionStart, ta.selectionEnd];
+});
+function fmtBarHTML(){
+  const pal = fmtPal ? `<div class="fpal">${Object.keys(FMT_COLORS).map(n => `<button type="button" data-col="${n}" aria-label="${n}" style="background:${FMT_COLORS[n]}"></button>`).join('')}<span class="fpal-lbl">${fmtPal === 'u' ? '下線の色' : '文字の色'}を選ぶ</span></div>` : '';
+  return `<button type="button" class="fbtn" data-fmt="b" aria-label="太字"><b>B</b></button>
+    <button type="button" class="fbtn" data-fmt="u" aria-label="下線"><span style="text-decoration:underline;text-underline-offset:3px">U</span></button>
+    <button type="button" class="fbtn" data-fmt="big" aria-label="大きく">大</button>
+    <button type="button" class="fbtn" data-fmt="xl" aria-label="特大">特大</button>
+    <button type="button" class="fbtn${fmtPal === 'c' ? ' on' : ''}" data-fmt="pc" aria-label="文字の色"><span class="fsw"></span>文字色</button>
+    <button type="button" class="fbtn${fmtPal === 'u' ? ' on' : ''}" data-fmt="pu" aria-label="下線の色"><span class="fsw u"></span>下線色</button>
+    <button type="button" class="fbtn" data-fmt="clear" aria-label="飾りを解除">解除</button>${pal}`;
+}
+function getSel(ta){
+  if (document.activeElement === ta) return [ta.selectionStart, ta.selectionEnd];
+  return lastSel ? [Math.min(lastSel[0], ta.value.length), Math.min(lastSel[1], ta.value.length)] : [ta.value.length, ta.value.length];
+}
+function commitTa(ta, val, s, e){
+  const y = window.scrollY;
+  ta.value = val; ta.focus({preventScroll:true}); ta.setSelectionRange(s, e); lastSel = [s, e];
+  ta.dispatchEvent(new Event('input', {bubbles:true}));
+  window.scrollTo(0, y);
+}
+function wrapFmt(open, close){
+  const ta = $('mBodyIn'); if (!ta) return;
+  const [s, e] = getSel(ta), v = ta.value, sel = v.slice(s, e);
+  if (s !== e && v.slice(s - open.length, s) === open && v.slice(e, e + close.length) === close)
+    return commitTa(ta, v.slice(0, s - open.length) + sel + v.slice(e + close.length), s - open.length, e - open.length);
+  if (!sel) return commitTa(ta, v.slice(0, s) + open + close + v.slice(e), s + open.length, s + open.length);
+  if (sel.includes('\n')){
+    const out = sel.split('\n').map(l => {
+      const mm = /^(\s*(?:[-*]\s+|・\s*|\[(?: |x|X)\]\s?)?)(.*)$/.exec(l);
+      return mm[2].trim() ? mm[1] + open + mm[2] + close : l;
+    }).join('\n');
+    return commitTa(ta, v.slice(0, s) + out + v.slice(e), s, s + out.length);
+  }
+  commitTa(ta, v.slice(0, s) + open + sel + close + v.slice(e), s + open.length, e + open.length);
+}
+function colorFmt(name, under){
+  const ta = $('mBodyIn'); if (!ta) return;
+  const [s, e] = getSel(ta), v = ta.value, open = `{${under ? '_' : ''}${name}:`;
+  const before = /\{(_?)([^:{}\s]{1,12}):$/.exec(v.slice(Math.max(0, s - 16), s));
+  if (s !== e && before && (before[1] === '_') === under && v[e] === '}' && before[2] !== name){
+    const start = s - before[0].length, shift = open.length - before[0].length;
+    return commitTa(ta, v.slice(0, start) + open + v.slice(s), s + shift, e + shift);
+  }
+  wrapFmt(open, '}');
+}
+function clearFmt(){
+  const ta = $('mBodyIn'); if (!ta) return;
+  const [s, e] = getSel(ta), v = ta.value;
+  if (s === e){ toast('飾りを消したい文字を長押しして選んでください'); return; }
+  let a = s, b = e, changed = true;
+  while (changed){
+    changed = false;
+    for (const mk of ['+++','**','__','++']){
+      if (v.slice(a - mk.length, a) === mk && v.slice(b, b + mk.length) === mk){ a -= mk.length; b += mk.length; changed = true; }
+    }
+    const bm = /\{_?[^:{}\s]{1,12}:$/.exec(v.slice(Math.max(0, a - 16), a));
+    if (bm && v[b] === '}'){ a -= bm[0].length; b += 1; changed = true; }
+  }
+  const plain = stripFmt(v.slice(a, b));
+  commitTa(ta, v.slice(0, a) + plain + v.slice(b), a, a + plain.length);
+}
+function renderFmtBar(){ const fb = $('fmtBar'); if (fb) fb.innerHTML = fmtBarHTML(); }
+function onFmtClick(t){
+  const f = t.closest('[data-fmt]'), c = t.closest('[data-col]');
+  if (c){ const under = fmtPal === 'u'; fmtPal = null; renderFmtBar(); colorFmt(c.dataset.col, under); return true; }
+  if (!f) return false;
+  const k = f.dataset.fmt;
+  if (k === 'pc' || k === 'pu'){ const want = k === 'pc' ? 'c' : 'u'; fmtPal = fmtPal === want ? null : want; renderFmtBar(); return true; }
+  fmtPal = null; renderFmtBar();
+  if (k === 'clear') clearFmt(); else wrapFmt(...FMT_MK[k]);
+  return true;
+}
+
+/* ===== usage text ===== */
+const USAGE_FMT = String.raw`++文字の飾り（コマンド）++
+編集画面で文字を長押しして選び、本文の上のボタンを押すと付きます。記号を直接打ってもOKです。
+- 太字：\*\*文字\*\* → **太字になります**
+- 下線：\_\_文字\_\_ → __下線が引かれます__
+- 大きく：\+\+文字\+\+ → ++大きくなります++
+- 特大：\+\+\+文字\+\+\+ → +++特大+++
+- 文字の色：\{赤:文字\} → {赤:赤くなります}
+- 下線の色：\{\_青:文字\} → {_青:青い下線が引かれます}
+- 組み合わせ：\*\*\{緑:文字\}\*\* → **{緑:太字で緑}**
+- 使える色：{赤:赤} {橙:橙} {黄:黄} {緑:緑} {水:水} {青:青} {紫:紫} {桃:桃} {茶:茶} {灰:灰} 黒 白（#ff0000 のようなカラーコードもOK）
+- 色を変えたいときは、色の付いた文字を選んで別の色を押します
+- 飾りを消す：文字を選んで「解除」
+- 記号をそのまま書きたいときは、前に \\ を付けます（例：\\\*\\\* と書くと \*\* になります）
+
+++画像・PDFにする++
+- メモを開いて右上の「…」→「画像・PDFにして保存・共有」
+- 文字の飾り、テーマの色、添付した画像も1枚にまとまります`;
+const USAGE = String.raw`読み終わったら、右上の「…」から消してOKです。設定の「使い方」からいつでも見られます。
+
+[x] PINを設定する
+[ ] 設定から顔・指紋認証を登録する
+[ ] 設定でアプリの色を変える
+[ ] 「…」からテーマやリストを変える
+
+++基本++
+- メモ一覧の＋で新しいメモ、リスト一覧の＋で新しいリストやアルバム
+- 行の頭に「- 」で箇条書き
+- 行の頭に「[ ] 」でチェックリスト（タップで切り替え）
+- URLはタップするとそのページが開きます
+- 編集画面で画像・動画・資料を添付できます（画像・動画だけのメモは保存できないので、まとめたいときはアルバムへ）
+- 添付は本文の好きな場所に貼れます。カーソルを置いてから添付するか、添付済みの画像をタップすると、その行の下に入ります
+
+` + USAGE_FMT + `
+
+文字数の制限はありません。`;
+function upgradeUsageMemo(){
+  if (meta.usageV >= 2) return;
+  const m = db.memos.find(x => x.title === '神MEMOの使い方');
+  if (m && !m.body.includes('文字の飾り')){ m.body = m.body.replace(/\n*文字数の制限はありません。\s*$/, '') + '\n\n' + USAGE_FMT + '\n\n文字数の制限はありません。'; }
+  meta.usageV = 2; save();
+}
+
+/* ===== memo -> one image / PDF ===== */
+const BODY_FONT = '"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif';
+function loadImg(url){ return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; }); }
+function rrect(ctx, x, y, w, h, r){
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function wrapRuns(ctx, runs, maxW, base, fam){
+  const lines = []; let cur = {pieces:[], w:0, max:base};
+  const nl = () => { lines.push(cur); cur = {pieces:[], w:0, max:base}; };
+  for (const s of runs){
+    const size = base * (s.sz === 2 ? 1.8 : s.sz === 1 ? 1.35 : 1);
+    ctx.font = `${s.b ? 700 : 400} ${size}px ${fam}`;
+    let p = null;
+    for (const ch of Array.from(s.t)){
+      const w = ctx.measureText(ch).width;
+      if (cur.w + w > maxW && cur.w > 0){ nl(); p = null; }
+      if (!p){ p = {t:'', x:cur.w, w:0, size, seg:s}; cur.pieces.push(p); }
+      p.t += ch; p.w += w; cur.w += w; cur.max = Math.max(cur.max, size);
+    }
+  }
+  if (cur.pieces.length || !lines.length) lines.push(cur);
+  return lines;
+}
+function fitText(ctx, t, maxW){
+  if (ctx.measureText(t).width <= maxW) return t;
+  let s = Array.from(t); while (s.length && ctx.measureText(s.join('') + '…').width > maxW) s.pop();
+  return s.join('') + '…';
+}
+async function memoToCanvas(m){
+  const th = THEMES[m.theme] || THEMES.simple, bg = th[1], fg = th[2], sub = th[3], acc = th[4], line = th[5], tfont = th[6];
+  try { await Promise.all([document.fonts.load(`400 34px ${BODY_FONT}`), document.fonts.load(`700 34px ${BODY_FONT}`), document.fonts.load(`400 60px ${tfont}`)]); } catch {}
+  const W = 1080, P = 84, CW = W - P * 2, BASE = 34;
+  const atts = memoAtts(m), placed = placedIds(m);
+  const allMedia = atts.filter(a => a.kind !== 'file' && !placed.includes(a.id)), media = allMedia.slice(0, 12), files = atts.filter(a => a.kind === 'file' && !placed.includes(a.id));
+  const inlineImgs = new Map();
+  for (const id of placed){
+    const a = atts.find(x => x.id === id); if (!a || a.kind === 'file') continue;
+    let img = null;
+    try { const u = a.kind === 'image' ? await getFullURL(a) : await getThumbURL(a); if (u) img = await loadImg(u); } catch {}
+    if (!img && a.kind === 'image' && a.thumb){ try { img = await loadImg(await getThumbURL(a)); } catch {} }
+    inlineImgs.set(id, {a, img});
+  }
+  const imgs = [];
+  for (const a of media){
+    let img = null;
+    try { const u = a.kind === 'image' ? await getFullURL(a) : await getThumbURL(a); if (u) img = await loadImg(u); } catch {}
+    if (!img && a.kind === 'image' && a.thumb){ try { img = await loadImg(await getThumbURL(a)); } catch {} }
+    imgs.push({a, img});
+  }
+  const d = new Date(m.updated), dateStr = `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`;
+
+  const run = (ctx, draw) => {
+    let y = P;
+    // header
+    ctx.font = `700 24px ${BODY_FONT}`; ctx.textBaseline = 'alphabetic';
+    if (draw){
+      if (m.theme === 'sturdy'){ for (let x = -40; x < W; x += 48){ ctx.fillStyle = '#FFC400'; ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x+24,0); ctx.lineTo(x+12,14); ctx.lineTo(x-12,14); ctx.fill(); } }
+      ctx.fillStyle = sub; ctx.textAlign = 'left'; ctx.fillText('神MEMO', P, y + 22);
+      ctx.textAlign = 'right'; ctx.fillText(dateStr, W - P, y + 22); ctx.textAlign = 'left';
+    }
+    y += 22 + 40;
+    // title
+    const tl = wrapRuns(ctx, [{t:memoTitle(m)}], CW, 60, tfont);
+    for (const ln of tl){
+      const lh = 60 * 1.32;
+      if (draw){ ctx.font = `400 60px ${tfont}`; ctx.fillStyle = fg; ln.pieces.forEach(p => ctx.fillText(p.t, P + p.x, y + lh * 0.78)); }
+      y += lh;
+    }
+    y += 26;
+    if (draw){ ctx.fillStyle = line; ctx.fillRect(P, y, CW, 3); }
+    y += 42;
+    const drawCover = (o, x, yy, w, h, r) => {
+        ctx.save(); rrect(ctx, x, yy, w, h, r); ctx.clip();
+        ctx.fillStyle = line; ctx.fillRect(x, yy, w, h);
+        if (o.img){ const s = Math.max(w / o.img.width, h / o.img.height), dw = o.img.width * s, dh = o.img.height * s; ctx.drawImage(o.img, x + (w - dw) / 2, yy + (h - dh) / 2, dw, dh); }
+        if (o.a.kind === 'video'){
+          ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(x, yy, w, h);
+          const cx = x + w / 2, cy = yy + h / 2, R = Math.min(56, w / 6);
+          ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(cx - R * .35, cy - R * .5); ctx.lineTo(cx + R * .55, cy); ctx.lineTo(cx - R * .35, cy + R * .5); ctx.fill();
+          ctx.font = `700 22px ${BODY_FONT}`; const ds = fmtDur(o.a.dur), dw2 = ctx.measureText(ds).width + 24;
+          ctx.fillStyle = 'rgba(0,0,0,.65)'; rrect(ctx, x + 14, yy + h - 50, dw2, 36, 18); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(ds, x + 26, yy + h - 24);
+        }
+        ctx.restore();
+      };
+    const drawFile = a => {
+      const h = 100;
+      if (draw){
+        rrect(ctx, P, y, CW, h, 20); ctx.strokeStyle = line; ctx.lineWidth = 3; ctx.stroke();
+        rrect(ctx, P + 18, y + 18, 64, 64, 14); ctx.fillStyle = acc; ctx.fill();
+        ctx.fillStyle = bg; ctx.font = `700 20px ${BODY_FONT}`; ctx.textAlign = 'center'; ctx.fillText(extOf(a.name), P + 50, y + 57); ctx.textAlign = 'left';
+        ctx.fillStyle = fg; ctx.font = `400 30px ${BODY_FONT}`; ctx.fillText(fitText(ctx, a.name, CW - 140), P + 104, y + 48);
+        ctx.fillStyle = sub; ctx.font = `400 22px ${BODY_FONT}`; ctx.fillText(fmtSize(a.size), P + 104, y + 80);
+      }
+      y += h + 16;
+    };
+    // media that is not placed in the body
+    if (imgs.length){
+      if (imgs.length === 1){
+        const o = imgs[0], ar = o.img ? o.img.height / o.img.width : (o.a.h && o.a.w ? o.a.h / o.a.w : .75);
+        const h = Math.min(CW * ar, CW * 1.35);
+        if (draw) drawCover(o, P, y, CW, h, 28);
+        y += h + 40;
+      } else {
+        const cols = imgs.length <= 4 ? 2 : 3, gap = 14, cw = (CW - gap * (cols - 1)) / cols;
+        imgs.forEach((o, i) => {
+          const cx = P + (i % cols) * (cw + gap), cy = y + Math.floor(i / cols) * (cw + gap);
+          if (draw){
+            drawCover(o, cx, cy, cw, cw, 20);
+            if (i === imgs.length - 1 && allMedia.length > imgs.length){
+              ctx.save(); rrect(ctx, cx, cy, cw, cw, 20); ctx.clip(); ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(cx, cy, cw, cw);
+              ctx.fillStyle = '#fff'; ctx.font = `700 56px ${BODY_FONT}`; ctx.textAlign = 'center'; ctx.fillText(`+${allMedia.length - imgs.length}`, cx + cw / 2, cy + cw / 2 + 20); ctx.textAlign = 'left'; ctx.restore();
+            }
+          }
+        });
+        y += Math.ceil(imgs.length / cols) * (cw + gap) - gap + 40;
+      }
+    }
+    // body
+    const lines = m.body.replace(/\s+$/, '').split('\n');
+    if (m.body.trim()){
+      for (const raw of lines){
+        if (!raw.trim()){ y += BASE * 0.9; continue; }
+        const tk = TOKEN_LINE.exec(raw);
+        if (tk){
+          const a = atts.find(x => x.id === tk[2]); if (!a) continue;
+          y += 10;
+          if (a.kind === 'file') drawFile(a);
+          else {
+            const o = inlineImgs.get(a.id) || {a, img:null}, ar = o.img ? o.img.height / o.img.width : (a.h && a.w ? a.h / a.w : .75);
+            const hh = Math.min(CW * ar, CW * 1.35);
+            if (draw) drawCover(o, P, y, CW, hh, 24);
+            y += hh + 26;
+          }
+          continue;
+        }
+        let mm, kind = 'p', text = raw, done = false;
+        if ((mm = raw.match(/^\s*\[( |x|X)\]\s?(.*)$/))){ kind = 'chk'; done = mm[1] !== ' '; text = mm[2]; }
+        else if ((mm = raw.match(/^\s*(?:[-*]\s+|・\s*)(.*)$/))){ kind = 'li'; text = mm[1]; }
+        const ind = kind === 'chk' ? 58 : kind === 'li' ? 40 : 0;
+        const wl = wrapRuns(ctx, parseInline(text), CW - ind, BASE, BODY_FONT);
+        wl.forEach((ln, k) => {
+          const lh = ln.max * 1.62, baseY = y + (lh - ln.max) / 2 + ln.max * 0.86;
+          if (draw){
+            if (k === 0 && kind === 'li'){ ctx.fillStyle = acc; ctx.beginPath(); ctx.arc(P + 12, baseY - BASE * 0.33, 6, 0, Math.PI * 2); ctx.fill(); }
+            if (k === 0 && kind === 'chk'){
+              const bx = P, by = baseY - BASE * 0.86, s = 32;
+              rrect(ctx, bx, by, s, s, 8);
+              if (done){ ctx.fillStyle = acc; ctx.fill(); ctx.strokeStyle = bg; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(bx + 8, by + 17); ctx.lineTo(bx + 14, by + 23); ctx.lineTo(bx + 25, by + 10); ctx.stroke(); }
+              else { ctx.strokeStyle = acc; ctx.lineWidth = 3; ctx.stroke(); }
+            }
+            for (const p of ln.pieces){
+              const s = p.seg, x = P + ind + p.x;
+              ctx.font = `${s.b ? 700 : 400} ${p.size}px ${BODY_FONT}`;
+              const col = s.href ? acc : (s.col || (done ? sub : fg));
+              ctx.fillStyle = col; ctx.fillText(p.t, x, baseY);
+              if (s.u || s.href){ ctx.fillStyle = s.ucol || col; ctx.fillRect(x, baseY + p.size * 0.14, p.w, Math.max(2, p.size * 0.075)); }
+              if (done){ ctx.fillStyle = sub; ctx.fillRect(x, baseY - p.size * 0.32, p.w, 2); }
+            }
+          }
+          y += lh;
+        });
+      }
+      y += 30;
+    }
+    // files
+    for (const a of files) drawFile(a);
+    y += 20;
+    if (draw){ ctx.fillStyle = sub; ctx.font = `400 22px ${BODY_FONT}`; ctx.textAlign = 'right'; ctx.fillText('神MEMO', W - P, y + 22); ctx.textAlign = 'left'; }
+    y += 22 + P * 0.7;
+    return y;
+  };
+
+  const meas = document.createElement('canvas').getContext('2d');
+  const H = Math.ceil(run(meas, false));
+  const scale = Math.min(1, Math.sqrt(16e6 / (W * H)), 16000 / H);
+  const c = document.createElement('canvas');
+  c.width = Math.round(W * scale); c.height = Math.round(H * scale);
+  const ctx = c.getContext('2d'); ctx.scale(scale, scale);
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  run(ctx, true);
+  return c;
+}
+function makePdf(jpeg, w, h){
+  const pw = 595.28, ph = +(pw * h / w).toFixed(2), te = new TextEncoder(), parts = [], offs = [];
+  let len = 0;
+  const push = x => { const b = typeof x === 'string' ? te.encode(x) : x; parts.push(b); len += b.length; };
+  const obj = (n, body) => { offs[n] = len; push(`${n} 0 obj\n`); body(); push('\nendobj\n'); };
+  push('%PDF-1.4\n');
+  obj(1, () => push('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, () => push('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'));
+  obj(3, () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`));
+  obj(4, () => { push(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`); push(jpeg); push('\nendstream'); });
+  const cs = `q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;
+  obj(5, () => push(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+  const xref = len;
+  push(`xref\n0 6\n0000000000 65535 f \n` + [1,2,3,4,5].map(n => String(offs[n]).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parts, {type:'application/pdf'});
+}
+let xCanvas = null, xBlob = null, xURL = null, xName = 'memo';
+const safeName = t => (String(t).replace(/[\\/:*?"<>|\n\r]/g, '_').trim().slice(0, 40) || 'memo');
+function downloadBlob(blob, name){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+async function openExport(m){
+  progress('画像を作っています…');
+  try {
+    xCanvas = await memoToCanvas(m);
+    xBlob = await new Promise((res, rej) => xCanvas.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/png'));
+  } catch { progress(null); toast('画像を作れませんでした'); return; }
+  progress(null);
+  xName = safeName(memoTitle(m));
+  if (xURL) URL.revokeObjectURL(xURL);
+  xURL = URL.createObjectURL(xBlob);
+  $('xStage').innerHTML = `<img src="${xURL}" alt="メモを1枚にした画像">`;
+  let can = false;
+  try { can = !!(navigator.canShare && navigator.canShare({files:[new File([xBlob], 'memo.png', {type:'image/png'})]})); } catch {}
+  $('xShare').hidden = !can;
+  $('exportView').hidden = false;
+  try { history.pushState({exp:1}, ''); } catch {}
+}
+function closeExport(fromPop){
+  if ($('exportView').hidden) return;
+  $('exportView').hidden = true; $('xStage').innerHTML = '';
+  if (xURL){ URL.revokeObjectURL(xURL); xURL = null; }
+  xCanvas = null; xBlob = null;
+  if (!fromPop){ ignorePop = true; try { history.back(); } catch { ignorePop = false; } }
+}
+$('xClose').onclick = () => closeExport();
+$('xSaveImg').onclick = () => { if (xBlob){ downloadBlob(xBlob, xName + '.png'); toast('画像を保存しました'); } };
+$('xSavePdf').onclick = async () => {
+  if (!xCanvas) return;
+  try {
+    const jb = await new Promise((res, rej) => xCanvas.toBlob(b => b ? res(b) : rej(new Error('jpeg')), 'image/jpeg', 0.92));
+    downloadBlob(makePdf(new Uint8Array(await jb.arrayBuffer()), xCanvas.width, xCanvas.height), xName + '.pdf');
+    toast('PDFを保存しました');
+  } catch { toast('PDFを作れませんでした'); }
+};
+$('xShare').onclick = async () => {
+  if (!xBlob) return;
+  try { await navigator.share({files:[new File([xBlob], xName + '.png', {type:'image/png'})], title:xName}); }
+  catch (e){ if (!e || e.name !== 'AbortError') toast('共有できませんでした。「画像で保存」を使ってください'); }
+};
+
 /* ===== routing ===== */
-const PAGES = ['home','memoPage','listPage','editPage','setPage'];
+const PAGES = ['home','memoPage','listPage','editPage','setPage','helpPage'];
 function hideAllPages(){ PAGES.forEach(p => $(p).hidden = true); }
 // one-time cleanup of sample data saved by earlier versions (only untouched samples are removed)
 const OLD_SAMPLE_BODIES = [
@@ -861,25 +1844,42 @@ function cleanOldSamples(){
   db.lists.forEach(l => l.memoIds = l.memoIds.filter(id => !gone.has(id)));
   if (changed) save();
 }
-function openApp(){
+function openApp(route){
   if (!meta.samplesCleaned){ cleanOldSamples(); meta.samplesCleaned = 1; save(); }
+  upgradeUsageMemo();
   $('lock').hidden = true; stack = [{page:'home'}];
-  try { history.replaceState({d:1}, ''); } catch {}
+  if (route && route.page && route.page !== 'home') stack.push({...route});
+  try { history.replaceState({d:stack.length}, ''); } catch {}
+  sessTouched = Date.now(); sessWrite();
   render(); bumpIdle();
+  setTimeout(sweepOrphans, 1500);
 }
-function go(page, data){ stack.push({page, ...data}); try { history.pushState({d:stack.length}, ''); } catch {} render(); window.scrollTo(0,0); }
+function go(page, data){ albumSel = null; stack.push({page, ...data}); try { history.pushState({d:stack.length}, ''); } catch {} render(); window.scrollTo(0,0); }
 function back(){ if (stack.length > 1){ try { history.back(); } catch { popRoute(); } } }
 function popRoute(){
   if (stack.length <= 1) return;
-  const leaving = stack.pop();
-  if (leaving.page === 'memo') cleanupEmptyMemo(leaving.id);
+  const top = stack[stack.length-1];
+  if (top.page === 'memo'){
+    const m = getMemo(top.id);
+    if (m && !canKeepMemo(m) && hasMedia(m)){
+      try { history.pushState({d:stack.length}, ''); } catch {}
+      openSheet({type:'mediaOnly', id:m.id}); return;
+    }
+  }
+  stack.pop(); albumSel = null;
+  if (top.page === 'memo') cleanupEmptyMemo(top.id);
   closeSheet(); render();
 }
-window.addEventListener('popstate', () => { if (dataKey) popRoute(); });
+window.addEventListener('popstate', () => {
+  if (ignorePop){ ignorePop = false; return; }
+  if (!$('viewer').hidden){ closeViewer(true); return; }
+  if (!$('exportView').hidden){ closeExport(true); return; }
+  if (dataKey) popRoute();
+});
 document.addEventListener('click', e => { if (e.target.closest('[data-back]')) back(); });
 function cleanupEmptyMemo(id){
   const m = getMemo(id);
-  if (m && !m.title.trim() && !m.body.trim()){
+  if (m && !hasText(m) && !memoAtts(m).length){
     db.memos = db.memos.filter(x => x.id !== id);
     db.lists.forEach(l => l.memoIds = l.memoIds.filter(x => x !== id));
     save();
@@ -889,12 +1889,14 @@ function render(){
   if (!dataKey) return;
   hideAllPages();
   const r = stack[stack.length-1];
+  sessRoute();
   document.body.style.background = '';
   if (r.page === 'home'){ $('home').hidden = false; renderHome(); }
   else if (r.page === 'memo'){ if (!getMemo(r.id)) { stack.pop(); return render(); } $('memoPage').hidden = false; renderMemo(); }
   else if (r.page === 'list'){ if (!getList(r.id)) { stack.pop(); return render(); } $('listPage').hidden = false; renderListPage(); }
   else if (r.page === 'edit'){ $('editPage').hidden = false; renderEdit(); }
   else if (r.page === 'settings'){ $('setPage').hidden = false; renderSettings(); }
+  else if (r.page === 'help'){ $('helpPage').hidden = false; setTheme($('helpPage'), 'simple'); $('helpBody').innerHTML = renderView(USAGE); $('helpBody').querySelectorAll('input').forEach(i => i.disabled = true); }
 }
 function setTheme(el, key){
   const k = THEMES[key] ? key : 'simple';
@@ -904,31 +1906,42 @@ function setTheme(el, key){
 
 /* ===== home ===== */
 function renderHome(){
+  sessWrite({tab});
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab));
   $('homeFab').setAttribute('aria-label', tab === 'memo' ? '新しいメモ' : '新しいリスト');
   $('homeSort').textContent = tab === 'memo' ? '更新順' : '';
   const q = query.toLowerCase(), box = $('homeList');
   if (tab === 'memo'){
-    const items = [...db.memos].sort(byUpdated).filter(m => !q || (m.title+'\n'+m.body).toLowerCase().includes(q));
+    const items = [...db.memos].sort(byUpdated).filter(m => !q || (m.title+'\n'+m.body+'\n'+memoAtts(m).map(a => a.name).join('\n')).toLowerCase().includes(q));
     $('homeCount').textContent = q ? `${items.length}件ヒット` : `${db.memos.length}件のメモ`;
     box.innerHTML = items.length ? `<ul class="rows">${items.map(m => memoRow(m, true)).join('')}</ul>`
       : `<p class="empty">${q ? `「${esc(query)}」を含むメモはありません。` : 'メモはまだありません。<br>右下の＋で書きはじめましょう。'}</p>`;
   } else {
     const items = [...db.lists].sort(byUpdated).filter(l => !q || l.name.toLowerCase().includes(q));
     $('homeCount').textContent = q ? `${items.length}件ヒット` : `${db.lists.length}個のリスト`;
-    box.innerHTML = items.length ? `<ul class="cards">${items.map(l => `<li><button class="card thbg th-${THEMES[l.theme]?l.theme:'simple'}" data-list="${l.id}">
-        <span class="stripe"></span><span class="cn">${hl(esc(l.name))}</span><span class="cc">${l.memoIds.length}件</span></button></li>`).join('')}</ul>`
+    box.innerHTML = items.length ? `<ul class="cards">${items.map(listCard).join('')}</ul>`
       : `<p class="empty">${q ? `「${esc(query)}」という名前のリストはありません。` : 'リストはまだありません。<br>右下の＋で作れます。'}</p>`;
+    hydrate(box);
   }
+}
+function listCard(l){
+  const al = isAlbum(l), th = THEMES[l.theme] ? l.theme : 'simple';
+  const media = al ? [...(l.media || [])].sort((a,b) => (b.date||b.created) - (a.date||a.created)) : [];
+  const count = al ? `${media.length}枚` : `${l.memoIds.length}件`;
+  const thumbs = al && media.length ? `<span class="cthumbs">${media.slice(0,4).map(a => `<span class="cell">${a.thumb ? `<img data-th="${a.id}" alt="">` : `<span class="ph">${a.kind === 'video' ? SV.vid : SV.img}</span>`}</span>`).join('')}${media.length > 4 ? `<span class="cell more-n">+${media.length - 4}</span>` : ''}</span>` : '';
+  return `<li><button class="card thbg th-${th}" data-list="${l.id}"><span class="stripe"></span>
+    <span class="kind ${al ? 'k-album' : 'k-memo'}">${al ? 'アルバム' : 'メモ'}</span>
+    <span class="cn">${hl(esc(l.name))}</span><span class="cc">${count}</span>${thumbs}</button></li>`;
 }
 function memoRow(m, showTags){
   const q = query.toLowerCase();
   let snip = '';
   if (q && !m.title.toLowerCase().includes(q)){
-    const flat = m.body.replace(/\s+/g,' '), i = flat.toLowerCase().indexOf(q);
+    const flat = stripFmt(stripTokens(m.body)).replace(/\s+/g,' '), i = flat.toLowerCase().indexOf(q);
     if (i >= 0) snip = (i > 12 ? '…' : '') + flat.slice(Math.max(0,i-12), i+40);
   }
-  const tags = showTags ? listsOf(m.id).map(l => `<span class="tag th-${l.theme}">${esc(l.name)}</span>`).join('') : '';
+  const ac = attCounts(memoAtts(m));
+  const tags = (ac ? `<span class="ratts">${ac}</span>` : '') + (showTags ? listsOf(m.id).map(l => `<span class="tag th-${l.theme}">${esc(l.name)}</span>`).join('') : '');
   return `<li><button class="mrow" data-memo="${m.id}">
     <span class="tdot th-${THEMES[m.theme]?m.theme:'simple'}"></span><span class="rt">${hl(esc(memoTitle(m)))}</span><span class="rd">${fmtDate(m.updated)}</span>
     ${snip ? `<span class="rs">${hl(esc(snip))}</span>` : ''}${tags ? `<span class="rtags">${tags}</span>` : ''}</button></li>`;
@@ -958,11 +1971,16 @@ $('q').addEventListener('keydown', e => { if (e.key === 'Escape') $('qClose').cl
 
 /* ===== memo page ===== */
 const URL_RE = /(https?:\/\/[^\s<>"'「」（）()、。，]+)/g;
-function inline(t){ return t.split(URL_RE).map((p,i) => i%2 ? `<a href="${esc(p)}" target="_blank" rel="noopener noreferrer">${esc(p)}</a>` : esc(p)).join(''); }
-function renderView(body){
+function inline(t){ return segsHTML(parseInline(t)); }
+function renderView(body, atts){
   if (!body.trim()) return '<p class="view-empty">本文はまだありません。「編集」から書けます。</p>';
   return body.split('\n').map((ln,i) => {
     let m;
+    const tk = TOKEN_LINE.exec(ln);
+    if (tk){
+      const a = (atts || []).find(x => x.id === tk[2]); if (!a) return '';
+      return a.kind === 'file' ? fileList([a], false, null, 'inl-file') : inlineMedia(a);
+    }
     if ((m = ln.match(/^\s*\[( |x|X)\]\s?(.*)$/))){ const on = m[1] !== ' ';
       return `<label class="chk${on?' done':''}"><input type="checkbox" data-line="${i}"${on?' checked':''}><span>${inline(m[2])}</span></label>`; }
     if ((m = ln.match(/^\s*(?:[-*]\s+|・\s*)(.*)$/))) return `<div class="li">${inline(m[1])}</div>`;
@@ -971,30 +1989,52 @@ function renderView(body){
   }).join('');
 }
 const curMemo = () => getMemo(stack[stack.length-1].id);
-const charCount = m => [...(m.title + m.body)].length;
+const charCount = m => [...(m.title + stripFmt(stripTokens(m.body)))].length;
 function renderMemo(){
   const m = curMemo(), page = $('memoPage');
   setTheme(page, m.theme);
   $('mEdit').textContent = memoMode === 'edit' ? '完了' : '編集';
   const tags = listsOf(m.id).map(l => `<span class="tag th-${l.theme}">${esc(l.name)}</span>`).join('');
+  const atts = memoAtts(m), placed = placedIds(m);
   $('mBody').innerHTML = memoMode === 'edit'
     ? `<span class="lbl">タイトル（一覧に表示）</span>
        <input id="mTitleIn" class="m-title-in" value="${esc(m.title)}" placeholder="タイトル" aria-label="タイトル">
+       <div class="attbar">
+         <button type="button" class="attbtn" data-attach="media">${SV.img}画像・動画を添付</button>
+         <button type="button" class="attbtn" data-attach="file">${SV.clip}資料を添付</button>
+       </div>
+       ${atts.length ? `<p class="place-hint">画像や資料をタップすると、本文のカーソルがある行の下に貼れます（すでに貼ったものは移動します）。貼った所には「[[画像:…]]」のような行が入ります。その行を消すと、ここに戻ります。</p>` : ''}
+       ${mediaGrid(atts, true, placed)}${fileList(atts, true, placed)}
        <span class="lbl">本文</span>
-       <textarea id="mBodyIn" class="m-body-in" placeholder="ここに書く…&#10;「- 」で箇条書き、「[ ] 」でチェックリスト" aria-label="本文">${esc(m.body)}</textarea>`
-    : `${tags ? `<div class="row-start">${tags}</div>` : ''}<h2 class="m-title fx-t">${esc(memoTitle(m))}</h2><div class="view">${renderView(m.body)}</div>`;
-  $('mCount').textContent = charCount(m).toLocaleString() + '文字';
+       <div id="fmtBar" class="fmtbar" role="toolbar" aria-label="文字の飾り">${fmtBarHTML()}</div>
+       <textarea id="mBodyIn" class="m-body-in" placeholder="ここに書く…&#10;「- 」で箇条書き、「[ ] 」でチェックリスト&#10;文字を長押しで選んで、上のボタンで太字・下線・色" aria-label="本文">${esc(m.body)}</textarea>`
+    : `${tags ? `<div class="row-start">${tags}</div>` : ''}<h2 class="m-title fx-t">${esc(memoTitle(m))}</h2>
+       ${mediaGrid(atts.filter(a => !placed.includes(a.id)), false)}
+       ${m.body.trim() || !atts.length ? `<div class="view">${renderView(m.body, atts)}</div>` : ''}
+       ${fileList(atts.filter(a => !placed.includes(a.id)), false)}`;
+  hydrate($('mBody')).then(() => hydrateFull($('mBody')));
+  $('mCount').textContent = charCount(m).toLocaleString() + '文字' + (atts.length ? ` · 添付${atts.length}件` : '');
   $('mSaved').textContent = (saveTimer ? '保存中…' : '保存済み') + ' · ' + fmtDate(m.updated);
   const ta = $('mBodyIn'); if (ta) grow(ta);
 }
-function grow(ta){ ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
-$('mEdit').onclick = () => { memoMode = memoMode === 'edit' ? 'view' : 'edit'; renderMemo(); if (memoMode === 'edit') setTimeout(() => $('mBodyIn')?.focus(), 30); };
+function grow(ta, shrink){
+  if (shrink || !ta.style.height){
+    const y = window.scrollY;
+    ta.style.height = 'auto';
+    ta.style.height = ta.scrollHeight + 'px';
+    if (window.scrollY !== y) window.scrollTo(0, y);
+  } else if (ta.scrollHeight > ta.clientHeight){
+    ta.style.height = ta.scrollHeight + 'px';
+  }
+}
+$('mEdit').onclick = () => { fmtPal = null; lastSel = null; memoMode = memoMode === 'edit' ? 'view' : 'edit'; renderMemo(); if (memoMode === 'edit') setTimeout(() => $('mBodyIn')?.focus(), 30); };
 $('mBody').addEventListener('input', e => {
   const m = curMemo(); if (!m) return;
   if (e.target.id === 'mTitleIn') m.title = e.target.value;
-  else if (e.target.id === 'mBodyIn'){ m.body = e.target.value; grow(e.target); }
+  else if (e.target.id === 'mBodyIn'){ const shrink = e.target.value.length < m.body.length; m.body = e.target.value; grow(e.target, shrink); }
   else return;
-  m.updated = Date.now(); save(); $('mCount').textContent = charCount(m).toLocaleString() + '文字';
+  m.updated = Date.now(); save();
+  $('mCount').textContent = charCount(m).toLocaleString() + '文字' + (memoAtts(m).length ? ` · 添付${memoAtts(m).length}件` : '');
 });
 $('mBody').addEventListener('change', e => {
   const cb = e.target.closest('input[data-line]'); if (!cb) return;
@@ -1003,6 +2043,30 @@ $('mBody').addEventListener('change', e => {
   m.body = lines.join('\n'); m.updated = Date.now(); save(); renderMemo();
 });
 $('mMore').onclick = () => openSheet({type:'memoMenu', id:curMemo().id});
+$('mBody').addEventListener('pointerdown', e => { if (e.target.closest('#fmtBar')) e.preventDefault(); });
+$('mBody').addEventListener('mousedown', e => { if (e.target.closest('#fmtBar')) e.preventDefault(); });
+$('mBody').addEventListener('click', e => {
+  if (e.target.closest('#fmtBar')){ onFmtClick(e.target); return; }
+  const m = curMemo(); if (!m) return;
+  const at = e.target.closest('[data-attach]');
+  if (at){ pick(at.dataset.attach, {kind:'memo', id:m.id}); return; }
+  const rm = e.target.closest('[data-rm]');
+  if (rm){
+    const a = memoAtts(m).find(x => x.id === rm.dataset.rm); if (!a) return;
+    m.atts = memoAtts(m).filter(x => x.id !== a.id); m.body = removeTokens(m.body, [a.id]); m.updated = Date.now();
+    deleteAtts([a]); save(); renderMemo(); toast('添付を外しました'); return;
+  }
+  const op = e.target.closest('[data-open]'), fo = e.target.closest('[data-file]');
+  if (memoMode === 'edit' && (op || fo)){
+    const a = memoAtts(m).find(x => x.id === (op || fo).dataset[op ? 'open' : 'file']); if (!a) return;
+    const was = placedIds(m).includes(a.id);
+    if (insertTokens([a])){ const keep = lastSel; renderMemo(); lastSel = keep; toast(was ? '貼る場所を移動しました' : '本文に貼りました'); }
+    return;
+  }
+  if (op){ const media = mediaOrder(m); openViewer(media, media.findIndex(a => a.id === op.dataset.open), {kind:'memo', id:m.id}); return; }
+  if (fo){ const a = memoAtts(m).find(x => x.id === fo.dataset.file); if (a) openFile(a); }
+});
+$('mBody').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-open]')){ e.preventDefault(); e.target.click(); } });
 
 /* ===== list page ===== */
 const curList = () => getList(stack[stack.length-1].id);
@@ -1010,27 +2074,103 @@ function renderListPage(){
   const l = curList(), page = $('listPage');
   setTheme(page, l.theme);
   $('lName').textContent = l.name;
+  $('listFab').setAttribute('aria-label', isAlbum(l) ? '画像・動画を追加' : 'このリストにメモを追加');
+  $('lSelect').hidden = !isAlbum(l) || !(l.media || []).length;
+  $('lSelect').textContent = albumSel ? 'キャンセル' : '選択';
+  $('listFab').hidden = !!albumSel;
+  $('selBar').hidden = !albumSel;
+  if (isAlbum(l)) return renderAlbum(l);
   const memos = l.memoIds.map(getMemo).filter(Boolean).sort(byUpdated);
   $('lCount').textContent = `${memos.length}件`;
   $('lMemos').innerHTML = memos.length ? `<ul class="rows">${memos.map(m => memoRow(m, false)).join('')}</ul>`
     : '<p class="empty">このリストにはまだメモがありません。<br>右下の＋で書くか、「…」からメモを選べます。</p>';
 }
+function renderAlbum(l){
+  const all = [...(l.media || [])].sort((a,b) => (b.date||b.created) - (a.date||a.created));
+  const ni = all.filter(a => a.kind === 'image').length, nv = all.length - ni;
+  $('lCount').textContent = `写真${ni}・動画${nv}`;
+  if (!all.length){
+    $('lMemos').innerHTML = `<div class="album-empty">${SV.img.replace('<svg','<svg width="44" height="44"')}<span>まだ何も入っていません。<br>右下の＋から画像や動画を入れられます。</span></div>`;
+    return;
+  }
+  const shown = albumFilter === 'all' ? all : all.filter(a => a.kind === albumFilter);
+  const groups = [];
+  shown.forEach(a => {
+    const d = new Date(a.date || a.created), key = `${d.getFullYear()}年${d.getMonth()+1}月`;
+    if (!groups.length || groups[groups.length-1].key !== key) groups.push({key, items:[]});
+    groups[groups.length-1].items.push(a);
+  });
+  const chip = (k, n, c) => `<button type="button" class="chip-btn" data-filter="${k}" aria-pressed="${albumFilter===k}">${n} ${c}</button>`;
+  $('lMemos').innerHTML = `<div class="chips">${chip('all','すべて',all.length)}${chip('image','写真',ni)}${chip('video','動画',nv)}</div>`
+    + (shown.length ? groups.map(g => `<div class="amonth">${g.key}<small>${g.items.length}件</small></div>
+        <div class="agrid">${g.items.map(a => cellHTML(a, {select:!!albumSel, sel:albumSel?.has(a.id)})).join('')}</div>`).join('')
+      : `<p class="empty">${albumFilter === 'image' ? '写真' : '動画'}はまだありません。</p>`);
+  hydrate($('lMemos'));
+  if (albumSel){ $('selCount').textContent = `${albumSel.size}件選択`; $('selDel').disabled = !albumSel.size; }
+}
+function albumShown(l){
+  const all = [...(l.media || [])].sort((a,b) => (b.date||b.created) - (a.date||a.created));
+  return albumFilter === 'all' ? all : all.filter(a => a.kind === albumFilter);
+}
+$('lMemos').addEventListener('click', e => {
+  const l = curList(); if (!l || !isAlbum(l)) return;
+  const f = e.target.closest('[data-filter]'); if (f){ albumFilter = f.dataset.filter; renderListPage(); return; }
+  const op = e.target.closest('[data-open]'); if (!op) return;
+  if (albumSel){
+    const id = op.dataset.open; albumSel.has(id) ? albumSel.delete(id) : albumSel.add(id);
+    renderListPage(); return;
+  }
+  const items = albumShown(l); openViewer(items, items.findIndex(a => a.id === op.dataset.open), {kind:'album', id:l.id});
+});
+$('lMemos').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-open]')){ e.preventDefault(); e.target.click(); } });
+$('lSelect').onclick = () => { albumSel = albumSel ? null : new Set(); renderListPage(); };
+$('selDel').onclick = () => { if (albumSel && albumSel.size) openSheet({type:'delMedia', id:curList().id, ids:[...albumSel]}); };
 $('lMore').onclick = () => openSheet({type:'listMenu', id:curList().id});
-$('listFab').onclick = () => newMemo(curList().id);
+$('listFab').onclick = () => { const l = curList(); if (isAlbum(l)) pick('media', {kind:'album', id:l.id}); else newMemo(l.id); };
 
 /* ===== list create / edit ===== */
 function renderEdit(){
   const r = stack[stack.length-1];
   if (!editDraft || editDraft.route !== r){
     const l = r.id ? getList(r.id) : null;
-    editDraft = {route:r, id:l?.id || null, name:l?.name || '', theme:l?.theme || 'simple', memoIds:new Set(l?.memoIds || [])};
+    editDraft = {route:r, id:l?.id || null, name:l?.name || '', theme:l?.theme || 'simple', memoIds:new Set(l?.memoIds || []),
+                 type: isAlbum(l) ? 'album' : 'memo', pending:[]};
   }
   const page = $('editPage'); setTheme(page, editDraft.theme);
   $('eTitle').textContent = editDraft.id ? 'リストを編集' : '新しいリスト';
   $('eName').value = editDraft.name; $('eErr').textContent = '';
   $('eThemes').innerHTML = themeTiles(editDraft.theme);
-  renderPick();
+  $('eTypeBox').hidden = !!editDraft.id;
+  document.querySelectorAll('.type-seg [data-type]').forEach(b => b.setAttribute('aria-pressed', b.dataset.type === editDraft.type));
+  const album = editDraft.type === 'album';
+  $('ePickBox').hidden = album;
+  $('eAlbumBox').hidden = !album || !!editDraft.id;
+  $('eTitle').textContent = editDraft.id ? (album ? 'アルバムを編集' : 'リストを編集') : (album ? '新しいアルバム' : '新しいリスト');
+  $('eName').placeholder = album ? '例：旅行、ペット' : '例：大事、欲しいもの';
+  $('eNameLbl').textContent = album ? 'アルバムの名前' : 'リストの名前';
+  renderPick(); renderAlbumDraft();
 }
+let draftURLs = [];
+function renderAlbumDraft(){
+  draftURLs.forEach(u => URL.revokeObjectURL(u)); draftURLs = [];
+  if (!editDraft || editDraft.type !== 'album') return;
+  const p = editDraft.pending;
+  $('eMediaCount').textContent = p.length ? `${p.length}件` : '';
+  $('eMedia').className = 'mgrid n3';
+  $('eMedia').innerHTML = p.map((f, i) => {
+    const u = URL.createObjectURL(f); draftURLs.push(u);
+    return `<div class="cell loaded">${kindOf(f) === 'video' ? `<video src="${u}#t=0.3" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video><span class="dur">${SV.play}動画</span>` : `<img src="${u}" alt="">`}<button type="button" class="rm" data-rmp="${i}" aria-label="外す">×</button></div>`;
+  }).join('');
+}
+document.querySelector('.type-seg').addEventListener('click', e => {
+  const b = e.target.closest('[data-type]'); if (!b || !editDraft || editDraft.id) return;
+  editDraft.type = b.dataset.type; renderEdit();
+});
+$('eAddMedia').onclick = () => pick('media', {kind:'draft'});
+$('eMedia').addEventListener('click', e => {
+  const b = e.target.closest('[data-rmp]'); if (!b) return;
+  editDraft.pending.splice(+b.dataset.rmp, 1); renderAlbumDraft();
+});
 function renderPick(){
   const memos = [...db.memos].sort(byUpdated);
   $('ePicked').textContent = `${editDraft.memoIds.size}件選択中`;
@@ -1053,17 +2193,27 @@ $('ePick').addEventListener('change', e => {
   c.checked ? editDraft.memoIds.add(c.dataset.pick) : editDraft.memoIds.delete(c.dataset.pick);
   $('ePicked').textContent = `${editDraft.memoIds.size}件選択中`;
 });
-$('eSave').onclick = () => {
-  const name = editDraft.name.trim();
-  if (!name){ $('eErr').textContent = 'リストの名前を入れてください。'; $('eName').focus(); return; }
-  if (editDraft.id){
-    const l = getList(editDraft.id); Object.assign(l, {name, theme:editDraft.theme, memoIds:[...editDraft.memoIds], updated:Date.now()});
-    toast('リストを保存しました');
+$('eSave').onclick = async () => {
+  const d = editDraft; if (!d) return;
+  const name = d.name.trim(), album = d.type === 'album';
+  if (!name){ $('eErr').textContent = (album ? 'アルバム' : 'リスト') + 'の名前を入れてください。'; $('eName').focus(); return; }
+  if (d.id){
+    const l = getList(d.id);
+    Object.assign(l, {name, theme:d.theme, updated:Date.now()});
+    if (!album) l.memoIds = [...d.memoIds];
+    toast('保存しました');
+  } else if (album){
+    $('eSave').disabled = true;
+    const l = {id:uid(), type:'album', name, theme:d.theme, memoIds:[], media:[], updated:Date.now()};
+    db.lists.push(l); save();
+    if (d.pending.length){ const r = await storeFiles(d.pending, {docs:false}); l.media = r.added; save(); if (r.skipped.length) reportAdd(r); }
+    $('eSave').disabled = false;
+    tab = 'list'; toast(`アルバム「${name}」を作りました`);
   } else {
-    db.lists.push({id:uid(), name, theme:editDraft.theme, memoIds:[...editDraft.memoIds], updated:Date.now()});
+    db.lists.push({id:uid(), name, theme:d.theme, memoIds:[...d.memoIds], updated:Date.now()});
     tab = 'list'; toast(`「${name}」を作りました`);
   }
-  editDraft = null; save(); back();
+  editDraft = null; renderAlbumDraft(); save(); back();
 };
 
 /* ===== bottom sheet ===== */
@@ -1071,6 +2221,7 @@ const ICON = {
   list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>',
   theme:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.1-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>',
   edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'
 };
 function openSheet(ctx){ sheetCtx = ctx; $('sheetWrap').hidden = false; renderSheet(); }
@@ -1085,22 +2236,40 @@ function renderSheet(){
       : `<div class="acts">
           <button class="act" data-act="pickLists">${ICON.list}リストに入れる<span class="chev">${listsOf(m.id).length ? listsOf(m.id).length+'個に追加済み ›' : '›'}</span></button>
           <button class="act" data-act="themeMemo">${ICON.theme}テーマを変える<span class="chev">${THEMES[m.theme]?.[0]||''} ›</span></button>
+          <button class="act" data-act="exportImg">${ICON.share}画像・PDFにして保存・共有<span class="chev">›</span></button>
           <button class="act danger" data-act="askDel">${ICON.trash}このメモを削除</button></div>`);
   } else if (c.type === 'listMenu'){
     const l = getList(c.id);
     h += `<h3>${esc(l.name)}</h3>` + (c.confirm
-      ? `<div class="confirm-box"><span>リスト「${esc(l.name)}」を削除しますか？中のメモは消えません。</span><div class="row-end"><button class="btn" data-act="noDel">やめる</button><button class="btn-main" style="background:var(--danger);color:#fff;padding:10px 14px" data-act="delList">削除する</button></div></div>`
+      ? `<div class="confirm-box"><span>${isAlbum(l) ? `アルバム「${esc(l.name)}」を削除しますか？中の画像・動画（${(l.media||[]).length}件）も消えます。元に戻せません。` : `リスト「${esc(l.name)}」を削除しますか？中のメモは消えません。`}</span><div class="row-end"><button class="btn" data-act="noDel">やめる</button><button class="btn-main" style="background:var(--danger);color:#fff;padding:10px 14px" data-act="delList">削除する</button></div></div>`
       : `<div class="acts">
-          <button class="act" data-act="editList">${ICON.edit}名前・メモを選び直す<span class="chev">›</span></button>
+          <button class="act" data-act="editList">${ICON.edit}${isAlbum(l) ? '名前を変える' : '名前・メモを選び直す'}<span class="chev">›</span></button>
           <button class="act" data-act="themeList">${ICON.theme}テーマを変える<span class="chev">${THEMES[l.theme]?.[0]||''} ›</span></button>
-          <button class="act danger" data-act="askDel">${ICON.trash}このリストを削除</button></div>`);
+          <button class="act danger" data-act="askDel">${ICON.trash}${isAlbum(l) ? 'このアルバムを削除' : 'このリストを削除'}</button></div>`);
   } else if (c.type === 'pickLists'){
-    const m = getMemo(c.id), ls = [...db.lists].sort(byUpdated);
+    const m = getMemo(c.id), ls = db.lists.filter(l => !isAlbum(l)).sort(byUpdated);
     h += `<h3>入れるリストを選ぶ</h3>` + (ls.length
       ? `<div class="acts">${ls.map(l => { const on = l.memoIds.includes(m.id);
           return `<button class="act" data-act="toggleList" data-id="${l.id}" aria-pressed="${on}"><span class="tdot th-${l.theme}"></span>${esc(l.name)}<span class="on${on?' yes':''}">${on?'✓':''}</span></button>`; }).join('')}</div>`
-      : `<p class="note" style="padding:8px 4px">リストがまだありません。ホームの「リスト」から＋で作れます。</p>`)
+      : `<p class="note" style="padding:8px 4px">メモのリストがまだありません。ホームの「リスト」から＋で作れます。</p>`)
       + `<button class="btn-main done" data-act="close">完了</button>`;
+  } else if (c.type === 'mediaOnly'){
+    h += `<h3>画像・動画だけのメモは保存できません</h3>
+      <p class="note" style="padding:0 4px 8px">タイトルか本文を書くか、資料を添付すると保存できます。画像・動画だけをまとめたいときはアルバムを使ってください。</p>
+      <div class="acts">
+        <button class="act" data-act="writeText">${ICON.edit}文字を入れる<span class="chev">›</span></button>
+        <button class="act" data-act="toAlbum">${SV.img}アルバムに移す<span class="chev">›</span></button>
+        <button class="act danger" data-act="discardMemo">${ICON.trash}このメモを消して戻る</button></div>`;
+  } else if (c.type === 'toAlbum'){
+    const albums = db.lists.filter(isAlbum).sort(byUpdated);
+    h += `<h3>移すアルバムを選ぶ</h3>` + (albums.length
+      ? `<div class="acts">${albums.map(l => `<button class="act" data-act="moveTo" data-id="${l.id}"><span class="tdot th-${l.theme}"></span>${esc(l.name)}<span class="chev">${(l.media||[]).length}件 ›</span></button>`).join('')}</div>`
+      : `<p class="note" style="padding:8px 4px">アルバムがまだありません。</p>`)
+      + `<button class="act" data-act="newAlbumMove" style="width:100%">${SV.img}新しいアルバムを作って移す<span class="chev">›</span></button>
+         <button class="btn done" data-act="backMediaOnly" style="width:100%">戻る</button>`;
+  } else if (c.type === 'delMedia'){
+    h += `<h3>${c.ids.length}件を削除しますか？</h3><div class="confirm-box"><span>選んだ画像・動画をアルバムから削除します。元に戻せません。</span>
+      <div class="row-end"><button class="btn" data-act="close">やめる</button><button class="btn-main" style="background:var(--danger);color:#fff;padding:10px 14px" data-act="doDelMedia">削除する</button></div></div>`;
   } else if (c.type === 'theme'){
     const cur = c.kind === 'memo' ? getMemo(c.id).theme : getList(c.id).theme;
     h += `<h3>テーマを選ぶ</h3><div class="tgrid">${themeTiles(cur)}</div><button class="btn-main done" data-act="close">完了</button>`;
@@ -1126,12 +2295,40 @@ $('sheetWrap').addEventListener('click', e => {
       i >= 0 ? l.memoIds.splice(i,1) : l.memoIds.push(c.id); l.updated = Date.now();
       save(); renderSheet(); render(); break;
     }
-    case 'delMemo':
+    case 'delMemo': {
+      const m = getMemo(c.id); if (m) deleteAtts(memoAtts(m));
       db.memos = db.memos.filter(x => x.id !== c.id); db.lists.forEach(l => l.memoIds = l.memoIds.filter(x => x !== c.id));
       save(); closeSheet(); toast('メモを削除しました'); back(); break;
-    case 'delList':
-      db.lists = db.lists.filter(x => x.id !== c.id); save(); closeSheet(); toast('リストを削除しました'); back(); break;
+    }
+    case 'delList': {
+      const l = getList(c.id); if (l && isAlbum(l)) deleteAtts(l.media);
+      db.lists = db.lists.filter(x => x.id !== c.id); save(); closeSheet(); toast('削除しました'); back(); break;
+    }
+    case 'writeText': closeSheet(); memoMode = 'edit'; renderMemo(); setTimeout(() => $('mTitleIn')?.focus(), 60); break;
+    case 'toAlbum': openSheet({type:'toAlbum', id:c.id}); break;
+    case 'backMediaOnly': openSheet({type:'mediaOnly', id:c.id}); break;
+    case 'moveTo': case 'newAlbumMove': {
+      const m = getMemo(c.id); if (!m) { closeSheet(); break; }
+      let l = act === 'moveTo' ? getList(t.dataset.id) : null;
+      if (!l){ l = {id:uid(), type:'album', name:'新しいアルバム', theme:m.theme || 'simple', memoIds:[], media:[], updated:Date.now()}; db.lists.push(l); }
+      const media = memoAtts(m).filter(a => a.kind !== 'file');
+      l.media = [...(l.media || []), ...media]; l.updated = Date.now();
+      m.atts = memoAtts(m).filter(a => a.kind === 'file'); m.body = removeTokens(m.body, media.map(a => a.id));
+      save(); closeSheet(); toast(`「${l.name}」に${media.length}件移しました`);
+      back(); break;
+    }
+    case 'discardMemo': {
+      const m = getMemo(c.id); if (m){ deleteAtts(memoAtts(m)); m.atts = []; m.title = ''; m.body = ''; }
+      save(); closeSheet(); back(); break;
+    }
+    case 'doDelMedia': {
+      const l = getList(c.id); if (!l) { closeSheet(); break; }
+      const ids = new Set(c.ids), gone = (l.media || []).filter(a => ids.has(a.id));
+      l.media = (l.media || []).filter(a => !ids.has(a.id)); l.updated = Date.now();
+      deleteAtts(gone); save(); albumSel = null; closeSheet(); render(); toast(`${gone.length}件削除しました`); break;
+    }
     case 'editList': closeSheet(); editDraft = null; go('edit', {id:c.id}); break;
+    case 'exportImg': { const m = getMemo(c.id); closeSheet(); if (m) openExport(m); break; }
   }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetCtx) closeSheet(); });
@@ -1143,6 +2340,9 @@ function renderSettings(){
   $('autoLock').value = String(meta.settings?.autoLock ?? 5);
   ['pkMsg','pwMsg','bkMsg'].forEach(i => $(i).textContent = '');
   renderPinInfo(); renderInstall();
+  const si = $('storageInfo'), n = allAtts().length, total = allAtts().reduce((s,a) => s + (a.size||0), 0);
+  si.textContent = `添付 ${n}件（約${fmtSize(total)}）`;
+  try { navigator.storage?.estimate?.().then(e => { if (e && e.quota) si.textContent = `添付 ${n}件（約${fmtSize(total)}）・この端末で使える残り 約${fmtSize(Math.max(0, e.quota - e.usage))}`; }); } catch {}
   $('importConfirm').hidden = true; pendingImport = null;
   renderPasskeys();
 }
@@ -1202,12 +2402,27 @@ $('pkList').addEventListener('click', e => {
   const msg = $('pkMsg'); msg.className = 'okmsg'; msg.textContent = '解除しました。端末に残ったパスキーは、端末の設定（パスワード管理）から削除できます。';
 });
 $('pinChange').onclick = openPinChange;
+$('helpBtn').onclick = () => go('help');
 $('autoLock').onchange = e => { meta.settings = {...(meta.settings||{}), autoLock:+e.target.value}; writeStore(meta); bumpIdle(); };
 $('exportBtn').onclick = async () => {
   await flushSave();
   const d = new Date(), p = x => String(x).padStart(2,'0');
+  const parts = ['{"kamimemo":2,"meta":', JSON.stringify(meta)];
+  const atts = allAtts();
+  try {
+    for (const st of ['files','thumbs']){
+      parts.push(`,"${st}":{`); let first = true;
+      for (let i = 0; i < atts.length; i++){
+        const box = await idbGet(st, atts[i].id); if (!box) continue;
+        if (st === 'files') progress(`バックアップを作成中… ${i+1} / ${atts.length}`);
+        parts.push(`${first ? '' : ','}"${atts[i].id}":{"iv":"${b64Big(box.iv)}","ct":"`, b64Big(box.ct), '"}'); first = false;
+      }
+      parts.push('}');
+    }
+  } catch { progress(null); const msg = $('bkMsg'); msg.className = 'err'; msg.textContent = 'バックアップを作れませんでした。'; return; }
+  parts.push('}'); progress(null);
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(meta)], {type:'application/json'}));
+  a.href = URL.createObjectURL(new Blob(parts, {type:'application/json'}));
   a.download = `kamimemo-backup-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}.json`;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   const msg = $('bkMsg'); msg.className = 'okmsg'; msg.textContent = 'バックアップを書き出しました。';
@@ -1215,14 +2430,30 @@ $('exportBtn').onclick = async () => {
 $('importFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   const msg = $('bkMsg'); msg.className = 'err'; msg.textContent = '';
-  try { const o = JSON.parse(await f.text()); if (!o.pw || !o.data || !Array.isArray(o.passkeys)) throw 0; pendingImport = o; $('importConfirm').hidden = false; }
+  try {
+    progress('読み込み中…'); const o = JSON.parse(await f.text()); progress(null);
+    const m = o.meta || o; if (!m.pw || !m.data || !Array.isArray(m.passkeys)) throw 0;
+    pendingImport = {meta:m, files:o.files || {}, thumbs:o.thumbs || {}}; $('importConfirm').hidden = false;
+  }
   catch { msg.textContent = '神MEMOのバックアップファイルではないようです。'; }
 };
 $('importNo').onclick = () => { pendingImport = null; $('importConfirm').hidden = true; };
-$('importYes').onclick = () => {
+$('importYes').onclick = async () => {
   if (!pendingImport) return;
-  clearTimeout(saveTimer); saveTimer = null; writeStore(pendingImport); pendingImport = null;
-  dataKey = null; dekBytes = null; db = {memos:[], lists:[]}; stack = [{page:'home'}];
+  const imp = pendingImport; pendingImport = null;
+  clearTimeout(saveTimer); saveTimer = null;
+  try {
+    await idbClearAll();
+    for (const st of ['files','thumbs']){
+      const ids = Object.keys(imp[st]);
+      for (let i = 0; i < ids.length; i++){
+        if (st === 'files') progress(`添付を読み込み中… ${i+1} / ${ids.length}`);
+        const b = imp[st][ids[i]]; await idbPut(st, ids[i], {iv:fromB64(b.iv), ct:fromB64(b.ct).buffer});
+      }
+    }
+  } catch { progress(null); const msg = $('bkMsg'); msg.className = 'err'; msg.textContent = '添付の読み込み中にエラーが起きました。容量が足りない可能性があります。'; return; }
+  progress(null); writeStore(imp.meta); closeViewer(true); dropURLs();
+  sessClear(); dataKey = null; dekBytes = null; db = {memos:[], lists:[]}; stack = [{page:'home'}];
   showLock(); toast('バックアップを読み込みました。そのバックアップのPINで開いてください');
 };
 
@@ -1252,7 +2483,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
 /* ===== boot ===== */
 applyColors(colors());
-detectBio().then(showLock);
+detectBio().then(tryResume).then(ok => { if (!ok) showLock(); });
 })();
 </script>
 </body>
