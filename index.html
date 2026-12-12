@@ -357,7 +357,14 @@ mark{background:#FFE45C;color:#141414;border-radius:3px;padding:0 1px}
 .fpal{width:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:4px}
 .fpal button{width:34px;height:34px;border-radius:50%;border:2px solid var(--t-line);touch-action:manipulation}
 .fpal-lbl{font-size:12px;color:var(--t-sub)}
-.m-body-in{padding-bottom:30vh}
+.m-body-ed{position:relative;min-height:55vh;padding-bottom:30vh;outline:none;font-size:17px;line-height:1.85;color:var(--t-fg);word-break:break-word;white-space:pre-wrap;-webkit-user-select:text;user-select:text;caret-color:var(--t-acc)}
+.m-body-ed .ln{min-height:1.85em}
+.m-body-ed.empty::before{content:attr(data-ph);position:absolute;left:0;top:0;color:var(--t-sub);opacity:.75;white-space:pre-wrap;pointer-events:none}
+.m-body-ed .tok{display:flex;align-items:center;gap:10px;margin:6px 0;padding:6px 10px 6px 6px;border:2px dashed var(--t-line);border-radius:12px;-webkit-user-select:none;user-select:none;font-size:14px;line-height:1.4;color:var(--t-sub);white-space:normal}
+.m-body-ed .tok .cell{width:52px;flex:none;border-radius:8px;cursor:default}
+.m-body-ed .tk-ico{width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:8px;background:color-mix(in srgb,var(--t-fg) 8%,transparent)}
+.m-body-ed .tk-ico svg{width:24px;height:24px}
+.m-body-ed .tk-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ---------- export (image / PDF) ---------- */
 .x-stage{flex:1;min-height:0;overflow:auto;padding:8px 16px 16px;display:flex;justify-content:center;align-items:flex-start}
@@ -1007,7 +1014,7 @@ async function tryResume(){
 
 async function lockNow(){
   await flushSave();
-  sessClear(); closeViewer(true); closeExport(true); dropURLs(); albumSel = null; editDraft = null; fmtPal = null; lastSel = null;
+  sessClear(); closeViewer(true); closeExport(true); dropURLs(); albumSel = null; editDraft = null; fmtPal = null; lastEdSel = null;
   dataKey = null; dekBytes = null; db = {memos:[], lists:[]}; query = ''; $('q').value = ''; closeSearch();
   stack = [{page:'home'}]; clearTimeout(idleTimer);
   showLock();
@@ -1248,25 +1255,6 @@ function mediaOrder(m){
   const p = placedIds(m), media = memoAtts(m).filter(a => a.kind !== 'file');
   return [...p.map(id => media.find(a => a.id === id)).filter(Boolean), ...media.filter(a => !p.includes(a.id))];
 }
-// put attachments on their own lines just below the line the cursor is on
-function insertTokens(list){
-  const ta = $('mBodyIn'); if (!ta || !list.length) return false;
-  let v = ta.value; let [s] = getSel(ta);
-  const ids = list.map(a => a.id);
-  // moving an already placed item: drop its old line first (and keep the cursor where it was)
-  v.split('\n').reduce((pos, l) => { const x = TOKEN_LINE.exec(l); if (x && ids.includes(x[2]) && pos < s) s -= Math.min(l.length + 1, s - pos); return pos + l.length + 1; }, 0);
-  v = removeTokens(v, ids);
-  s = Math.min(s, v.length);
-  const lineStart = v.lastIndexOf('\n', s - 1) + 1; let e = v.indexOf('\n', s); if (e < 0) e = v.length;
-  const block = list.map(tokenOf).join('\n');
-  let nv, caret;
-  if (!v.slice(lineStart, e).trim()){ nv = v.slice(0, lineStart) + block + v.slice(e); caret = lineStart + block.length; }
-  else { nv = v.slice(0, e) + '\n' + block + v.slice(e); caret = e + 1 + block.length; }
-  if (nv[caret] !== '\n') nv = nv.slice(0, caret) + '\n' + nv.slice(caret);
-  caret += 1;
-  commitTa(ta, nv, caret, caret);
-  return true;
-}
 const inlineURL = new Map();
 async function hydrateFull(root){
   for (const el of root.querySelectorAll('img[data-full]')){
@@ -1302,8 +1290,8 @@ async function onPicked(e){
     const r = await storeFiles(files);
     m.atts = [...memoAtts(m), ...r.added]; if (r.added.length){ m.updated = Date.now(); save(); }
     const here = stack[stack.length-1].id === m.id;
-    if (here && memoMode === 'edit' && r.added.length) insertTokens(r.added);
-    if (here){ const keep = lastSel; renderMemo(); lastSel = keep; }
+    if (here && memoMode === 'edit' && r.added.length) edInsertTokens(r.added);
+    if (here){ renderMemo(); if (memoMode === 'edit') edRestore(); }
     reportAdd(r);
   } else if (t.kind === 'album'){
     const l = getList(t.id); if (!l) return;
@@ -1409,7 +1397,7 @@ function parseInline(text){
   const style = () => {
     let c = null, uc = null;
     for (let i = st.stack.length - 1; i >= 0; i--){ const x = st.stack[i]; if (x.t === 'c' && !c) c = x.color; if (x.t === 'u' && !uc) uc = x.color; }
-    return {b:st.b, u:st.u || !!uc, ucol:uc, col:c, sz:st.sz};
+    return {b:st.b, u:st.u || !!uc, ul:st.u, ucol:uc, col:c, sz:st.sz};
   };
   const flush = () => { if (buf){ segs.push({t:buf, ...style()}); buf = ''; } };
   String(text).split(URL_RE).forEach((part, i) => {
@@ -1455,12 +1443,7 @@ function segsHTML(segs){
 const stripFmt = t => String(t).split('\n').map(l => parseInline(l).map(s => s.t).join('')).join('\n');
 
 /* edit toolbar */
-let lastSel = null, fmtPal = null;
-const FMT_MK = {b:['**','**'], u:['__','__'], big:['++','++'], xl:['+++','+++']};
-document.addEventListener('selectionchange', () => {
-  const ta = $('mBodyIn');
-  if (ta && document.activeElement === ta) lastSel = [ta.selectionStart, ta.selectionEnd];
-});
+let fmtPal = null, lastEdSel = null;
 function fmtBarHTML(){
   const pal = fmtPal ? `<div class="fpal">${Object.keys(FMT_COLORS).map(n => `<button type="button" data-col="${n}" aria-label="${n}" style="background:${FMT_COLORS[n]}"></button>`).join('')}<span class="fpal-lbl">${fmtPal === 'u' ? '下線の色' : '文字の色'}を選ぶ</span></div>` : '';
   return `<button type="button" class="fbtn" data-fmt="b" aria-label="太字"><b>B</b></button>
@@ -1471,72 +1454,232 @@ function fmtBarHTML(){
     <button type="button" class="fbtn${fmtPal === 'u' ? ' on' : ''}" data-fmt="pu" aria-label="下線の色"><span class="fsw u"></span>下線色</button>
     <button type="button" class="fbtn" data-fmt="clear" aria-label="飾りを解除">解除</button>${pal}`;
 }
-function getSel(ta){
-  if (document.activeElement === ta) return [ta.selectionStart, ta.selectionEnd];
-  return lastSel ? [Math.min(lastSel[0], ta.value.length), Math.min(lastSel[1], ta.value.length)] : [ta.value.length, ta.value.length];
+function renderFmtBar(){ const fb = $('fmtBar'); if (fb) fb.innerHTML = fmtBarHTML(); }
+
+/* ===== WYSIWYG body editor =====
+   The body is still stored as markup (**, __, ++, {色:…}); the editor shows it already decorated and never shows the marks. */
+const COLOR_NAME = Object.fromEntries(Object.entries(FMT_COLORS).map(([n, h]) => [h.toUpperCase(), n]));
+const colName = h => COLOR_NAME[String(h).toUpperCase()] || h;
+const NOSTYLE = {b:false, u:false, sz:0, col:0, ucol:0};
+const sameSt = (a, b) => a.b === b.b && a.u === b.u && a.sz === b.sz && a.col === b.col && a.ucol === b.ucol;
+function lineToChars(line){
+  const out = [];
+  for (const s of parseInline(line)){
+    const st = {b:!!s.b, u:!!s.ul && !s.ucol, sz:s.sz || 0, col:s.col ? colName(s.col) : 0, ucol:s.ucol ? colName(s.ucol) : 0};
+    for (const ch of s.t) out.push({c:ch, ...st});
+  }
+  return out;
 }
-function commitTa(ta, val, s, e){
+const bodyToModel = body => String(body).split('\n').map(l => TOKEN_LINE.test(l) ? {tok:l.trim()} : {chars:lineToChars(l)});
+function charsToMarkup(chars, raw){
+  const plain = chars.map(c => c.c).join(''), noEsc = new Set();
+  if (!raw){ let m; const re = new RegExp(URL_RE.source, 'g'); while ((m = re.exec(plain))) for (let k = m.index; k < m.index + m[0].length; k++) noEsc.add(k); }
+  // code-unit index of each char
+  let out = '', i = 0, pos = 0;
+  while (i < chars.length){
+    const st = chars[i]; let j = i, txt = '';
+    while (j < chars.length && sameSt(chars[j], st)){
+      const ch = chars[j].c; txt += (!raw && !noEsc.has(pos) && FMT_ESC.includes(ch)) ? '\\' + ch : ch; pos += ch.length; j++;
+    }
+    const szm = st.sz === 2 ? '+++' : st.sz === 1 ? '++' : '';
+    out += (st.col ? `{${st.col}:` : '') + (st.ucol ? `{_${st.ucol}:` : '') + szm + (st.b ? '**' : '') + (st.u ? '__' : '')
+         + txt + (st.u ? '__' : '') + (st.b ? '**' : '') + szm + (st.ucol ? '}' : '') + (st.col ? '}' : '');
+    i = j;
+  }
+  return out;
+}
+const modelToBody = model => model.map(l => l.tok ? l.tok : charsToMarkup(l.chars)).join('\n');
+function stCSS(st){
+  const css = [];
+  if (st.b) css.push('font-weight:700');
+  if (st.sz === 1) css.push('font-size:1.35em;line-height:1.45');
+  if (st.sz === 2) css.push('font-size:1.8em;line-height:1.3');
+  if (st.col) css.push(`color:${fmtColor(st.col) || st.col}`);
+  if (st.u || st.ucol) css.push(`text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.2em${st.ucol ? ';text-decoration-color:' + (fmtColor(st.ucol) || st.ucol) : ''}`);
+  return css.join(';');
+}
+function tokChip(tok, atts){
+  const x = TOKEN_LINE.exec(tok), a = x && (atts || []).find(y => y.id === x[2]);
+  const label = a ? `${KIND_WORD[a.kind]} · ${a.name}` : '（見つからない添付）';
+  const pic = a && a.thumb ? `<span class="cell"><img data-th="${a.id}" alt=""></span>` : `<span class="tk-ico">${a && a.kind === 'file' ? SV.clip : a && a.kind === 'video' ? SV.vid : SV.img}</span>`;
+  return `<div class="ln tok" contenteditable="false" data-tok="${esc(tok)}">${pic}<span class="tk-name">${esc(label)}</span></div>`;
+}
+function edHTML(body, atts){
+  return bodyToModel(body).map(l => {
+    if (l.tok) return tokChip(l.tok, atts);
+    if (!l.chars.length) return '<div class="ln"><br></div>';
+    let h = '', i = 0;
+    while (i < l.chars.length){
+      const st = l.chars[i]; let j = i, t = '';
+      while (j < l.chars.length && sameSt(l.chars[j], st)){ t += l.chars[j].c; j++; }
+      const plainSt = sameSt(st, NOSTYLE);
+      h += plainSt ? esc(t) : `<span data-st="${esc(JSON.stringify({b:st.b, u:st.u, sz:st.sz, col:st.col, ucol:st.ucol}))}" style="${stCSS(st)}">${esc(t)}</span>`;
+      i = j;
+    }
+    return `<div class="ln">${h}</div>`;
+  }).join('');
+}
+// read the editor back into lines; optionally map DOM positions (marks) to {line, ch}
+function domToModel(root, marks = []){
+  const lines = []; let cur = null;
+  const ensure = () => { if (!cur){ cur = {chars:[]}; lines.push(cur); } return cur; };
+  const here = () => cur ? {line:lines.length - 1, ch:cur.chars.length} : {line:lines.length, ch:0};
+  const styleOf = (el, st) => {
+    let s = st;
+    if (el.dataset && el.dataset.st){ try { const d = JSON.parse(el.dataset.st); s = {b:st.b || !!d.b, u:st.u || !!d.u, sz:d.sz || st.sz, col:d.col || st.col, ucol:d.ucol || st.ucol}; } catch {} }
+    const tg = el.tagName, cs = el.style || {};
+    if (tg === 'B' || tg === 'STRONG' || +cs.fontWeight >= 600) s = {...s, b:true};
+    if (tg === 'U' || /underline/.test((cs.textDecoration || '') + (cs.textDecorationLine || ''))) if (!s.ucol) s = {...s, u:true};
+    return s;
+  };
+  const BLOCK = /^(DIV|P|LI|H[1-6]|BLOCKQUOTE|PRE)$/;
+  const walk = (node, st) => {
+    const kids = node.childNodes;
+    for (let idx = 0; idx <= kids.length; idx++){
+      for (const mk of marks) if (!mk.out && mk.node === node && mk.offset === idx) mk.out = here();
+      if (idx === kids.length) break;
+      const n = kids[idx];
+      if (n.nodeType === 3){
+        const t = n.nodeValue;
+        for (const mk of marks) if (!mk.out && mk.node === n){ const L = ensure(); mk.out = {line:lines.length - 1, ch:L.chars.length + Array.from(t.slice(0, mk.offset).replace(/​/g, '')).length}; }
+        const tt = t.replace(/​/g, '');
+        if (tt){ const L = ensure(); for (const ch of tt) L.chars.push({c:ch === ' ' ? ' ' : ch, ...st}); }
+        continue;
+      }
+      if (n.nodeType !== 1) continue;
+      if (n.dataset && n.dataset.tok){
+        cur = null;
+        for (const mk of marks) if (!mk.out && (mk.node === n || n.contains(mk.node))) mk.out = {line:lines.length, ch:0};
+        lines.push({tok:n.dataset.tok}); cur = null; continue;
+      }
+      if (n.tagName === 'BR'){ ensure(); cur = null; continue; }
+      if (BLOCK.test(n.tagName)){ cur = null; walk(n, styleOf(n, st)); if (n.lastChild && n.lastChild.nodeType === 1 && n.lastChild.tagName === 'BR'){} cur = null; continue; }
+      walk(n, styleOf(n, st));
+    }
+  };
+  walk(root, {...NOSTYLE});
+  return lines;
+}
+function edSel(){
+  const ed = $('mBodyEd'), s = window.getSelection();
+  if (ed && s && s.rangeCount && ed.contains(s.anchorNode)){
+    const r = s.getRangeAt(0), marks = [{node:r.startContainer, offset:r.startOffset}, {node:r.endContainer, offset:r.endOffset}];
+    const model = domToModel(ed, marks);
+    const a = marks[0].out || {line:model.length, ch:0}, z = marks[1].out || a;
+    return lastEdSel = {a, z};
+  }
+  return lastEdSel;
+}
+document.addEventListener('selectionchange', () => { const ed = $('mBodyEd'); if (ed && document.activeElement === ed) edSel(); });
+function edSetSel(sel){
+  const ed = $('mBodyEd'); if (!ed || !sel) return;
+  const pt = p => {
+    const ln = ed.children[Math.min(p.line, ed.children.length - 1)]; if (!ln) return [ed, 0];
+    if (ln.dataset.tok) return [ed, Array.prototype.indexOf.call(ed.children, ln)];
+    let left = p.ch; const tw = document.createTreeWalker(ln, NodeFilter.SHOW_TEXT); let n, last = null;
+    while ((n = tw.nextNode())){ const cps = Array.from(n.nodeValue); if (left <= cps.length) return [n, cps.slice(0, left).join('').length]; left -= cps.length; last = n; }
+    return last ? [last, last.nodeValue.length] : [ln, 0];
+  };
+  const [sn, so] = pt(sel.a), [en, eo] = pt(sel.z);
+  const r = document.createRange(); r.setStart(sn, so); r.setEnd(en, eo);
+  ed.focus({preventScroll:true}); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  lastEdSel = sel;
+}
+function edRender(m, sel){
+  const ed = $('mBodyEd'); if (!ed) return;
   const y = window.scrollY;
-  ta.value = val; ta.focus({preventScroll:true}); ta.setSelectionRange(s, e); lastSel = [s, e];
-  ta.dispatchEvent(new Event('input', {bubbles:true}));
+  ed.innerHTML = edHTML(m.body, memoAtts(m)); ed.classList.toggle('empty', !m.body);
+  hydrate(ed);
+  if (sel) edSetSel(sel);
   window.scrollTo(0, y);
 }
-function wrapFmt(open, close){
-  const ta = $('mBodyIn'); if (!ta) return;
-  const [s, e] = getSel(ta), v = ta.value, sel = v.slice(s, e);
-  if (s !== e && v.slice(s - open.length, s) === open && v.slice(e, e + close.length) === close)
-    return commitTa(ta, v.slice(0, s - open.length) + sel + v.slice(e + close.length), s - open.length, e - open.length);
-  if (!sel) return commitTa(ta, v.slice(0, s) + open + close + v.slice(e), s + open.length, s + open.length);
-  if (sel.includes('\n')){
-    const out = sel.split('\n').map(l => {
-      const mm = /^(\s*(?:[-*]\s+|・\s*|\[(?: |x|X)\]\s?)?)(.*)$/.exec(l);
-      return mm[2].trim() ? mm[1] + open + mm[2] + close : l;
-    }).join('\n');
-    return commitTa(ta, v.slice(0, s) + out + v.slice(e), s, s + out.length);
-  }
-  commitTa(ta, v.slice(0, s) + open + sel + close + v.slice(e), s + open.length, e + open.length);
+function edCommit(m, model){
+  m.body = modelToBody(model); m.updated = Date.now(); save();
+  $('mCount').textContent = charCount(m).toLocaleString() + '文字' + (memoAtts(m).length ? ` · 添付${memoAtts(m).length}件` : '');
 }
-function colorFmt(name, under){
-  const ta = $('mBodyIn'); if (!ta) return;
-  const [s, e] = getSel(ta), v = ta.value, open = `{${under ? '_' : ''}${name}:`;
-  const before = /\{(_?)([^:{}\s]{1,12}):$/.exec(v.slice(Math.max(0, s - 16), s));
-  if (s !== e && before && (before[1] === '_') === under && v[e] === '}' && before[2] !== name){
-    const start = s - before[0].length, shift = open.length - before[0].length;
-    return commitTa(ta, v.slice(0, start) + open + v.slice(s), s + shift, e + shift);
+const cmp = (p, q) => p.line - q.line || p.ch - q.ch;
+// apply a decoration to the selected characters
+function edApply(fn){
+  const m = curMemo(), ed = $('mBodyEd'); if (!m || !ed) return;
+  const sel = edSel(); if (!sel){ toast('文字を長押しして選んでください'); return; }
+  let {a, z} = sel; if (cmp(a, z) > 0) [a, z] = [z, a];
+  if (!cmp(a, z)){ toast('飾りたい文字を長押しして選んでください'); return; }
+  const model = domToModel(ed), list = [];
+  for (let L = a.line; L <= z.line && L < model.length; L++){
+    const ln = model[L]; if (ln.tok) continue;
+    const s0 = L === a.line ? a.ch : 0, s1 = L === z.line ? z.ch : ln.chars.length;
+    for (let k = s0; k < s1 && k < ln.chars.length; k++) list.push(ln.chars[k]);
   }
-  wrapFmt(open, '}');
+  if (!list.filter(c => c.c.trim()).length){ toast('飾りたい文字を長押しして選んでください'); return; }
+  fn(list);
+  edCommit(m, model); edRender(m, {a, z});
 }
-function clearFmt(){
-  const ta = $('mBodyIn'); if (!ta) return;
-  const [s, e] = getSel(ta), v = ta.value;
-  if (s === e){ toast('飾りを消したい文字を長押しして選んでください'); return; }
-  let a = s, b = e, changed = true;
-  while (changed){
-    changed = false;
-    for (const mk of ['+++','**','__','++']){
-      if (v.slice(a - mk.length, a) === mk && v.slice(b, b + mk.length) === mk){ a -= mk.length; b += mk.length; changed = true; }
-    }
-    const bm = /\{_?[^:{}\s]{1,12}:$/.exec(v.slice(Math.max(0, a - 16), a));
-    if (bm && v[b] === '}'){ a -= bm[0].length; b += 1; changed = true; }
-  }
-  const plain = stripFmt(v.slice(a, b));
-  commitTa(ta, v.slice(0, a) + plain + v.slice(b), a, a + plain.length);
+const FMT_DO = {
+  b: l => { const all = l.every(c => c.b); l.forEach(c => c.b = !all); },
+  u: l => { const all = l.every(c => c.u || c.ucol); l.forEach(c => { c.u = !all; if (all) c.ucol = 0; }); },
+  big: l => { const all = l.every(c => c.sz === 1); l.forEach(c => c.sz = all ? 0 : 1); },
+  xl: l => { const all = l.every(c => c.sz === 2); l.forEach(c => c.sz = all ? 0 : 2); },
+  clear: l => l.forEach(c => Object.assign(c, NOSTYLE)),
+};
+function edColor(name, under){
+  edApply(l => {
+    const k = under ? 'ucol' : 'col', all = l.every(c => c[k] === name);
+    l.forEach(c => { c[k] = all ? 0 : name; if (under) c.u = false; });
+  });
 }
-function renderFmtBar(){ const fb = $('fmtBar'); if (fb) fb.innerHTML = fmtBarHTML(); }
 function onFmtClick(t){
   const f = t.closest('[data-fmt]'), c = t.closest('[data-col]');
-  if (c){ const under = fmtPal === 'u'; fmtPal = null; renderFmtBar(); colorFmt(c.dataset.col, under); return true; }
+  if (c){ const under = fmtPal === 'u'; fmtPal = null; renderFmtBar(); edColor(c.dataset.col, under); return true; }
   if (!f) return false;
   const k = f.dataset.fmt;
   if (k === 'pc' || k === 'pu'){ const want = k === 'pc' ? 'c' : 'u'; fmtPal = fmtPal === want ? null : want; renderFmtBar(); return true; }
   fmtPal = null; renderFmtBar();
-  if (k === 'clear') clearFmt(); else wrapFmt(...FMT_MK[k]);
+  edApply(FMT_DO[k]);
   return true;
 }
+// typed marks (**…**, ++…++, {赤:…} …) turn into decoration as soon as they are closed
+const TYPED_MARK = /\*\*[^*]+\*\*|__[^_]+__|\+\+\+[^+]+\+\+\+|\+\+[^+]+\+\+|\{_?[^:{}\s]{1,12}:[^{}]+\}/;
+function edInput(){
+  const m = curMemo(), ed = $('mBodyEd'); if (!m || !ed) return;
+  const sel = edSel(), model = domToModel(ed);
+  const L = sel ? sel.z.line : -1, ln = model[L];
+  if (ln && !ln.tok){
+    const txt = ln.chars.map(c => c.c).join(''), mm = TYPED_MARK.exec(txt);
+    if (mm && (!mm[0].startsWith('{') || fmtColor(/^\{_?([^:]+):/.exec(mm[0])[1]))){
+      const before = ln.chars.length - sel.z.ch;
+      ln.chars = lineToChars(charsToMarkup(ln.chars, true));
+      const ch = Math.max(0, ln.chars.length - before);
+      edCommit(m, model); edRender(m, {a:{line:L, ch}, z:{line:L, ch}});
+      return;
+    }
+  }
+  edCommit(m, model);
+  ed.classList.toggle('empty', !m.body);
+}
+// attachments: put them on their own lines just below the line the cursor is on
+function edInsertTokens(list){
+  const m = curMemo(), ed = $('mBodyEd'); if (!m || !ed || !list.length) return false;
+  const ids = list.map(a => a.id);
+  const sel = edSel(); let model = domToModel(ed);
+  let line = sel ? Math.max(sel.a.line, sel.z.line) : model.length - 1;
+  // moving an item that is already placed: drop its old line first
+  const kept = []; model.forEach((l, i) => { const x = l.tok && TOKEN_LINE.exec(l.tok); if (x && ids.includes(x[2])){ if (i < line) line--; } else kept.push(l); });
+  model = kept; if (!model.length) model.push({chars:[]});
+  line = Math.max(0, Math.min(line, model.length - 1));
+  const block = list.map(a => ({tok:tokenOf(a)}));
+  let at;
+  if (!model[line].tok && !model[line].chars.length){ model.splice(line, 1, ...block); at = line + block.length; }
+  else { model.splice(line + 1, 0, ...block); at = line + 1 + block.length; }
+  if (!model[at] || model[at].tok) model.splice(at, 0, {chars:[]});
+  edCommit(m, model);
+  lastEdSel = {a:{line:at, ch:0}, z:{line:at, ch:0}};
+  return true;
+}
+function edRestore(){ if ($('mBodyEd') && lastEdSel) edSetSel(lastEdSel); }
 
 /* ===== usage text ===== */
 const USAGE_FMT = String.raw`++文字の飾り（コマンド）++
-編集画面で文字を長押しして選び、本文の上のボタンを押すと付きます。記号を直接打ってもOKです。
+編集画面で文字を長押しして選び、本文の上のボタンを押すと付きます。編集中から見た目どおりに表示されます。記号を直接打っても、閉じた時点で飾りに変わります。
 - 太字：\*\*文字\*\* → **太字になります**
 - 下線：\_\_文字\_\_ → __下線が引かれます__
 - 大きく：\+\+文字\+\+ → ++大きくなります++
@@ -1565,7 +1708,7 @@ const USAGE = String.raw`読み終わったら、右上の「…」から消し�
 - 行の頭に「[ ] 」でチェックリスト（タップで切り替え）
 - URLはタップするとそのページが開きます
 - 編集画面で画像・動画・資料を添付できます（画像・動画だけのメモは保存できないので、まとめたいときはアルバムへ）
-- 添付は本文の好きな場所に貼れます。カーソルを置いてから添付するか、添付済みの画像をタップすると、その行の下に入ります
+- 添付は本文の好きな場所に貼れます。カーソルを置いてから添付するか、添付済みの画像をタップすると、その行の下に入ります（編集中は小さなカードで表示）
 
 ` + USAGE_FMT + `
 
@@ -1912,7 +2055,7 @@ function renderHome(){
   $('homeSort').textContent = tab === 'memo' ? '更新順' : '';
   const q = query.toLowerCase(), box = $('homeList');
   if (tab === 'memo'){
-    const items = [...db.memos].sort(byUpdated).filter(m => !q || (m.title+'\n'+m.body+'\n'+memoAtts(m).map(a => a.name).join('\n')).toLowerCase().includes(q));
+    const items = [...db.memos].sort(byUpdated).filter(m => !q || (m.title+'\n'+stripFmt(stripTokens(m.body))+'\n'+memoAtts(m).map(a => a.name).join('\n')).toLowerCase().includes(q));
     $('homeCount').textContent = q ? `${items.length}件ヒット` : `${db.memos.length}件のメモ`;
     box.innerHTML = items.length ? `<ul class="rows">${items.map(m => memoRow(m, true)).join('')}</ul>`
       : `<p class="empty">${q ? `「${esc(query)}」を含むメモはありません。` : 'メモはまだありません。<br>右下の＋で書きはじめましょう。'}</p>`;
@@ -2003,11 +2146,11 @@ function renderMemo(){
          <button type="button" class="attbtn" data-attach="media">${SV.img}画像・動画を添付</button>
          <button type="button" class="attbtn" data-attach="file">${SV.clip}資料を添付</button>
        </div>
-       ${atts.length ? `<p class="place-hint">画像や資料をタップすると、本文のカーソルがある行の下に貼れます（すでに貼ったものは移動します）。貼った所には「[[画像:…]]」のような行が入ります。その行を消すと、ここに戻ります。</p>` : ''}
+       ${atts.length ? `<p class="place-hint">画像や資料をタップすると、本文のカーソルがある行の下に貼れます（すでに貼ったものは移動します）。貼った所には小さな画像のカードが入ります。カードを消すと、ここに戻ります。</p>` : ''}
        ${mediaGrid(atts, true, placed)}${fileList(atts, true, placed)}
        <span class="lbl">本文</span>
        <div id="fmtBar" class="fmtbar" role="toolbar" aria-label="文字の飾り">${fmtBarHTML()}</div>
-       <textarea id="mBodyIn" class="m-body-in" placeholder="ここに書く…&#10;「- 」で箇条書き、「[ ] 」でチェックリスト&#10;文字を長押しで選んで、上のボタンで太字・下線・色" aria-label="本文">${esc(m.body)}</textarea>`
+       <div id="mBodyEd" class="m-body-ed${m.body ? '' : ' empty'}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="本文" spellcheck="false" data-ph="ここに書く…&#10;「- 」で箇条書き、「[ ] 」でチェックリスト&#10;文字を長押しで選んで、上のボタンで太字・下線・色">${edHTML(m.body, atts)}</div>`
     : `${tags ? `<div class="row-start">${tags}</div>` : ''}<h2 class="m-title fx-t">${esc(memoTitle(m))}</h2>
        ${mediaGrid(atts.filter(a => !placed.includes(a.id)), false)}
        ${m.body.trim() || !atts.length ? `<div class="view">${renderView(m.body, atts)}</div>` : ''}
@@ -2027,14 +2170,20 @@ function grow(ta, shrink){
     ta.style.height = ta.scrollHeight + 'px';
   }
 }
-$('mEdit').onclick = () => { fmtPal = null; lastSel = null; memoMode = memoMode === 'edit' ? 'view' : 'edit'; renderMemo(); if (memoMode === 'edit') setTimeout(() => $('mBodyIn')?.focus(), 30); };
+$('mEdit').onclick = () => { fmtPal = null; lastEdSel = null; memoMode = memoMode === 'edit' ? 'view' : 'edit'; renderMemo(); };
 $('mBody').addEventListener('input', e => {
   const m = curMemo(); if (!m) return;
+  if (e.target.closest && e.target.closest('#mBodyEd')){ edInput(); return; }
   if (e.target.id === 'mTitleIn') m.title = e.target.value;
-  else if (e.target.id === 'mBodyIn'){ const shrink = e.target.value.length < m.body.length; m.body = e.target.value; grow(e.target, shrink); }
   else return;
   m.updated = Date.now(); save();
   $('mCount').textContent = charCount(m).toLocaleString() + '文字' + (memoAtts(m).length ? ` · 添付${memoAtts(m).length}件` : '');
+});
+$('mBody').addEventListener('paste', e => {
+  if (!e.target.closest || !e.target.closest('#mBodyEd')) return;
+  e.preventDefault();
+  const t = (e.clipboardData || window.clipboardData).getData('text/plain');
+  document.execCommand('insertText', false, t);
 });
 $('mBody').addEventListener('change', e => {
   const cb = e.target.closest('input[data-line]'); if (!cb) return;
@@ -2060,7 +2209,7 @@ $('mBody').addEventListener('click', e => {
   if (memoMode === 'edit' && (op || fo)){
     const a = memoAtts(m).find(x => x.id === (op || fo).dataset[op ? 'open' : 'file']); if (!a) return;
     const was = placedIds(m).includes(a.id);
-    if (insertTokens([a])){ const keep = lastSel; renderMemo(); lastSel = keep; toast(was ? '貼る場所を移動しました' : '本文に貼りました'); }
+    if (edInsertTokens([a])){ renderMemo(); edRestore(); toast(was ? '貼る場所を移動しました' : '本文に貼りました'); }
     return;
   }
   if (op){ const media = mediaOrder(m); openViewer(media, media.findIndex(a => a.id === op.dataset.open), {kind:'memo', id:m.id}); return; }
